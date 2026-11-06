@@ -83,6 +83,9 @@
       <ol class="list-decimal list-inside space-y-2 text-purple-800">
         <li><a href="#instalacion" class="hover:text-purple-600 underline">Instalación y requisitos</a></li>
         <li><a href="#canales" class="hover:text-purple-600 underline">Conexión de canales (WhatsApp, Instagram, Messenger)</a></li>
+        <li><a href="#instagram-24h" class="hover:text-purple-600 underline">Instagram: ventana de 24 h y seguimiento de leads</a></li>
+        <li><a href="#contexto" class="hover:text-purple-600 underline">Contexto histórico y memoria</a></li>
+        <li><a href="#convivencia" class="hover:text-purple-600 underline">Convivencia con otras herramientas y mensajes en ráfaga</a></li>
         <li><a href="#catalogo" class="hover:text-purple-600 underline">Sincronización del catálogo Shopify</a></li>
         <li><a href="#carrito" class="hover:text-purple-600 underline">Configuración de carritos abandonados</a></li>
         <li><a href="#personalizacion" class="hover:text-purple-600 underline">Personalización por cliente (Klaviyo)</a></li>
@@ -134,7 +137,7 @@
             <i class="fab fa-instagram text-pink-500 text-2xl mt-1"></i>
             <div>
               <h4 class="font-semibold text-gray-800">Instagram</h4>
-              <p class="text-gray-600 text-sm">Responde mensajes directos, solicitudes y menciones en historias. Detecta mensajes de todas las bandejas (General y Requests) mediante polling cada 15 minutos.</p>
+              <p class="text-gray-600 text-sm">Responde mensajes directos, solicitudes y menciones en historias. Detecta mensajes de todas las bandejas (General y Requests) mediante polling cada 15 minutos. Opera en producción con la ventana de mensajería de 24 h de Instagram: solo se puede responder dentro de las 24 h siguientes al último mensaje del cliente y la plataforma no admite plantillas para reabrirla.</p>
             </div>
           </div>
           <div class="flex items-start gap-3">
@@ -148,10 +151,101 @@
       </div>
     </section>
 
-    <!-- 3. Catálogo -->
-    <section id="catalogo" class="mb-12">
+    <!-- 3. Instagram: ventana 24 h y seguimiento -->
+    <section id="instagram-24h" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
         <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">3</span>
+        Instagram: ventana de 24 h y seguimiento de leads
+      </h2>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="font-semibold text-gray-800 mb-2">La ventana de 24 h</h3>
+        <p class="text-gray-600 mb-4">Instagram solo permite responder dentro de las 24 horas siguientes al último mensaje del cliente. A diferencia de WhatsApp, no existen plantillas para reabrir la conversación. El bot está diseñado para trabajar dentro de esa ventana: responde cuando el cliente escribe y no intenta enviar mensajes que la plataforma rechazaría.</p>
+        <div class="bg-purple-50 border-l-4 border-purple-500 p-3 rounded mb-6">
+          <p class="text-sm text-purple-800"><strong>Importante:</strong> cuando la ventana está cerrada, el bot no envía nada y espera a que el cliente vuelva a escribir. La ventana se calcula con el último mensaje del cliente, no con el último mensaje del bot.</p>
+        </div>
+
+        <h3 class="font-semibold text-gray-800 mb-2">Seguimiento automático de leads</h3>
+        <p class="text-gray-600 mb-4">Para los leads que califican y todavía no agendan, el bot programa cuatro toques. Cada tramo tiene un formato definido y se envía una sola vez:</p>
+        <div class="overflow-x-auto mb-6">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-gray-100">
+              <tr><th class="p-2">Toque</th><th class="p-2">Formato</th><th class="p-2">Objetivo</th></tr>
+            </thead>
+            <tbody class="text-gray-600">
+              <tr class="border-t"><td class="p-2">1 hora</td><td class="p-2">Texto</td><td class="p-2">Retomar la conversación y el interés.</td></tr>
+              <tr class="border-t"><td class="p-2">12 horas</td><td class="p-2">Nota de voz</td><td class="p-2">Acercamiento personal con el tono del equipo.</td></tr>
+              <tr class="border-t"><td class="p-2">24 horas</td><td class="p-2">Sticker (imagen)</td><td class="p-2">Recordatorio liviano. Instagram no acepta stickers por API, así que se envía como imagen.</td></tr>
+              <tr class="border-t"><td class="p-2">48 horas</td><td class="p-2">Nota de voz</td><td class="p-2">Cierre: pedir compromiso para avanzar.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 class="font-semibold text-gray-800 mb-2">Dos relojes</h3>
+        <p class="text-gray-600 mb-4">El seguimiento usa dos referencias de tiempo:</p>
+        <ul class="list-disc list-inside space-y-2 text-gray-600 mb-4">
+          <li><strong>Cuándo calificó el lead:</strong> fija el punto de partida y define qué toque corresponde (1 h, 12 h, 24 h o 48 h). No se reinicia con cada respuesta.</li>
+          <li><strong>Último mensaje del cliente:</strong> define si la ventana de 24 h está abierta. Los toques de 24 h y 48 h solo se envían si el cliente respondió y su mensaje reabrió la ventana.</li>
+        </ul>
+
+        <h3 class="font-semibold text-gray-800 mb-2">Cuándo no escribe</h3>
+        <ul class="list-disc list-inside space-y-2 text-gray-600">
+          <li>Hay un operador humano con la conversación tomada.</li>
+          <li>El lead ya agendó o ya es cliente.</li>
+          <li>La ventana de 24 h de Instagram está cerrada.</li>
+          <li>Falta el material del toque (audio o sticker) o ese toque ya se envió.</li>
+          <li>El lead no calificó o salió del proceso.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. Contexto histórico y memoria -->
+    <section id="contexto" class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">4</span>
+        Contexto histórico y memoria
+      </h2>
+      <div class="bg-white rounded-lg shadow p-6">
+        <p class="text-gray-600 mb-4">El bot guarda el contexto de cada conversación para no repetir preguntas ni perder el hilo. Por conversación conserva los <strong>últimos 20 mensajes</strong>, con una vigencia de <strong>7 días</strong>; pasado ese plazo, el contexto se descarta.</p>
+        <h3 class="font-semibold text-gray-800 mb-2">Arranque con historial previo</h3>
+        <p class="text-gray-600 mb-4">Cuando el bot se activa en una cuenta que ya tenía conversaciones, se puede sembrar el histórico anterior al lanzamiento desde el export de Instagram. Así el bot reconoce a los clientes que ya habían escrito y responde con contexto, en vez de arrancar en frío.</p>
+        <ul class="list-disc list-inside space-y-2 text-gray-600 mb-4">
+          <li>El histórico se asocia a cada usuario de Instagram, no al identificador numérico interno.</li>
+          <li>Los mensajes del cliente, del bot y del operador quedan en el mismo hilo de contexto.</li>
+          <li>La siembra es una carga inicial: después, el contexto se actualiza con la conversación real.</li>
+        </ul>
+        <div class="bg-purple-50 border-l-4 border-purple-500 p-3 rounded">
+          <p class="text-sm text-purple-800"><strong>Privacidad:</strong> el histórico se usa solo para atender la conversación y se rige por la <a href="politicas-privacidad.html" class="underline hover:text-purple-600">política de privacidad</a> del servicio.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Convivencia y ráfagas -->
+    <section id="convivencia" class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">5</span>
+        Convivencia con otras herramientas y mensajes en ráfaga
+      </h2>
+      <div class="bg-white rounded-lg shadow p-6">
+        <h3 class="font-semibold text-gray-800 mb-2">Manychat y automatizaciones externas</h3>
+        <p class="text-gray-600 mb-4">El bot puede convivir con Manychat u otra herramienta que responda por la misma cuenta de Instagram. Cuando detecta un mensaje saliente que no envió él —por ejemplo, una respuesta automática de Manychat o de una persona desde la app—, entiende que alguien más está atendiendo y <strong>se calla</strong> para no duplicar la respuesta.</p>
+        <ul class="list-disc list-inside space-y-2 text-gray-600 mb-4">
+          <li>La detección se hace por el eco de la propia cuenta: si el mensaje saliente no corresponde a un envío del bot, se trata como intervención externa.</li>
+          <li>La conversación queda en pausa automática mientras la otra herramienta o el operador estén activos; cada nueva intervención externa renueva la pausa.</li>
+          <li>Al pasar el tiempo sin intervención externa, el bot retoma solo y continúa con el contexto acumulado.</li>
+        </ul>
+
+        <h3 class="font-semibold text-gray-800 mb-2">Mensajes en ráfaga</h3>
+        <p class="text-gray-600 mb-4">Cuando un cliente envía varios mensajes seguidos, el bot espera unos segundos y los agrupa antes de responder. Así contesta una sola vez al conjunto, en lugar de enviar tres respuestas a tres mensajes partidos.</p>
+
+        <h3 class="font-semibold text-gray-800 mb-2">Toma de control por un operador</h3>
+        <p class="text-gray-600">Si una persona del equipo toma la conversación, el bot deja de responder y el hilo sigue en manos del operador. El bot conserva lo que se dijo para retomar con contexto cuando corresponda.</p>
+      </div>
+    </section>
+
+    <!-- 6. Catálogo -->
+    <section id="catalogo" class="mb-12">
+      <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">6</span>
         Sincronización del catálogo Shopify
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -169,10 +263,10 @@
       </div>
     </section>
 
-    <!-- 4. Carrito Abandonado -->
+    <!-- 7. Carrito Abandonado -->
     <section id="carrito" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">4</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">7</span>
         Carritos abandonados
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -199,10 +293,10 @@
       </div>
     </section>
 
-    <!-- 5. Personalización -->
+    <!-- 8. Personalización -->
     <section id="personalizacion" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">5</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">8</span>
         Personalización por cliente (Klaviyo)
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -216,10 +310,10 @@
       </div>
     </section>
 
-    <!-- 6. Campañas -->
+    <!-- 9. Campañas -->
     <section id="campanas" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">6</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">9</span>
         Modo campaña
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -234,10 +328,10 @@
       </div>
     </section>
 
-    <!-- 7. Handoff -->
+    <!-- 10. Handoff -->
     <section id="handoff" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">7</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">10</span>
         Handoff a equipo humano
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -247,14 +341,15 @@
           <li>La consulta es un reclamo o problema complejo</li>
           <li>El bot no puede resolver después de varios intentos</li>
         </ul>
-        <p class="text-gray-600">Las alertas llegan por Slack con el contexto completo de la conversación, para que tu equipo retome sin hacer repetir al cliente.</p>
+        <p class="text-gray-600 mb-4">Las alertas llegan por Slack con el contexto completo de la conversación, para que tu equipo retome sin hacer repetir al cliente.</p>
+        <p class="text-gray-600">Cada conversación se muestra con <strong>@usuario y nombre</strong>, no con el identificador numérico interno, para que el equipo sepa de quién se trata de un vistazo.</p>
       </div>
     </section>
 
-    <!-- 8. Métricas -->
+    <!-- 11. Métricas -->
     <section id="metricas" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">8</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">11</span>
         Métricas y monitoreo
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -269,10 +364,10 @@
       </div>
     </section>
 
-    <!-- 8.5. Arquitectura -->
+    <!-- 12. Arquitectura -->
     <section id="arquitectura" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">9</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">12</span>
         Arquitectura del sistema
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -314,10 +409,11 @@
       </div>
     </section>
 
-    <!-- 10. FAQ -->
+    <!-- 13. FAQ -->
     <section id="faq" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">10</span>
+        <span class="bg-purple-600 text-white text-sm font-bold w-8 h-8 rounded-full flex items-center justify-center">13</span>
+        Preguntas frecuentes
       </h2>
       <div class="space-y-4">
         <div class="bg-white rounded-lg shadow p-6">
@@ -335,6 +431,18 @@
         <div class="bg-white rounded-lg shadow p-6">
           <h3 class="font-semibold text-gray-800">¿Se requiere App Review de Meta?</h3>
           <p class="text-gray-600">Para WhatsApp sí (Business Verification). Para Instagram y Messenger, Softify Bot usa polling que no requiere permisos adicionales de Meta.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-semibold text-gray-800">¿El bot puede convivir con Manychat?</h3>
+          <p class="text-gray-600">Sí. El bot detecta cuando otra herramienta o una persona responde por la misma cuenta de Instagram y se calla para no duplicar la respuesta. Cuando la intervención externa termina, retoma solo con el contexto de la conversación.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-semibold text-gray-800">¿Qué pasa si se cierra la ventana de 24 h de Instagram?</h3>
+          <p class="text-gray-600">El bot no envía mensajes fuera de la ventana, porque Instagram rechaza los envíos y no existen plantillas para reabrirla. La conversación se retoma cuando el cliente vuelve a escribir.</p>
+        </div>
+        <div class="bg-white rounded-lg shadow p-6">
+          <h3 class="font-semibold text-gray-800">¿El bot puede arrancar con el historial de conversaciones anteriores?</h3>
+          <p class="text-gray-600">Sí. Antes del lanzamiento se puede sembrar el histórico desde el export de Instagram, para que el bot reconozca a los clientes que ya habían escrito y no responda en frío. Después, el contexto se actualiza con la conversación real.</p>
         </div>
       </div>
     </section>

@@ -7,7 +7,7 @@
 > - https://softify.cl/changelog.html — changelog del **Softify Setter** (vista del producto de ventas).
 > **Dueño:** Agente Producto & Tecnología (Softify).
 > **Formato:** [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) adaptado — fecha · versión · Añadido / Cambiado / Arreglado.
-> **Última actualización:** 2026-10-16.
+> **Última actualización:** 2026-11-06.
 >
 > Las versiones **anteriores a v1.0.0 son retroactivas**: se asignaron agrupando por fecha los cambios reales
 > del producto/bot (que no llevaba versionado). Desde la v1.0.0 el versionado se mantiene en cada release y **las
@@ -19,6 +19,48 @@
 ## [No publicado]
 
 _Nada pendiente de publicar por ahora._
+
+---
+
+## [v1.2.1] — 2026-11-06
+
+### Añadido
+- **Identificador legible**: cada conversación se muestra con **@usuario y nombre** (hilos de supervisión y panel de
+  administración), no con el identificador numérico interno.
+- **Historial por usuario**: el contexto previo se consolida por persona y se suma un reporte de conversaciones para
+  revisión del equipo.
+
+### Arreglado
+- **Credencial de Instagram renovada**: el bot vuelve a enviar mensajes por Instagram después de que Meta invalidara
+  la sesión.
+
+---
+
+## [v1.2.0] — 2026-11-05
+
+### Añadido
+- **Instagram en vivo**: el bot atiende y responde por Instagram en un tenant productivo (primer cliente en
+  producción), con la misma base de conocimiento que WhatsApp. Ventana de mensajería de 24 h y sin plantillas para
+  reabrirla.
+- **Seguimiento de leads**: toques automáticos a 1 h (texto), 12 h (audio), 24 h (sticker, enviado como imagen porque
+  Instagram no acepta ese tipo por API) y 48 h (audio). Los toques de 24 h y 48 h solo se envían si el cliente
+  respondió y su mensaje reabrió la ventana.
+- **Dos relojes**: cuándo calificó el lead (define el toque) y último mensaje del cliente (define si la ventana de
+  24 h está abierta).
+- **Contexto histórico**: el bot puede arrancar con el historial previo al lanzamiento, sembrado desde el export de
+  Instagram, para no responder "en frío" a clientes que ya habían escrito. La memoria por conversación guarda los
+  últimos **20 mensajes** con vigencia de **7 días**.
+- **Video de metodología directo**: cuando el cliente pregunta cómo funciona, el bot comparte el video él mismo, sin
+  derivar a una persona.
+
+### Cambiado
+- **Convivencia con Manychat y automatizaciones externas**: cuando otra herramienta o una persona responde por la
+  misma cuenta, el bot detecta el eco, se calla y deja el chat en pausa para no duplicar la respuesta. Al terminar la
+  intervención externa, retoma solo.
+- **Mensajes en ráfaga**: varios mensajes seguidos del mismo cliente se agrupan y se responden una sola vez, con una
+  espera corta antes de contestar.
+- **Reglas de silencio del seguimiento**: no escribe si hay un operador activo, si el lead ya agendó, si la ventana
+  está cerrada o si falta el material del toque.
 
 ---
 

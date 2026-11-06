@@ -46,8 +46,55 @@
     <div class="mb-10">
       <h1 class="text-3xl font-bold text-gray-900 mb-2">Changelog — Softify Bot</h1>
       <p class="text-gray-500">Historial de <strong>Softify Bot</strong>: el agente de IA que atiende por WhatsApp, Instagram y Messenger usando tu catálogo de Shopify y que, desde la <strong>v1.0.0</strong>, incorpora el <strong>Setter</strong> (califica prospectos y agenda ventas). Las versiones anteriores a la v1.0.0 se agruparon por fecha.</p>
-      <p class="text-sm text-gray-400 mt-2">Última actualización: 16 de octubre de 2026 · <a class="rel-link" href="https://softify.cl/changelog.html">Ver el changelog del Softify Setter</a></p>
+      <p class="text-sm text-gray-400 mt-2">Última actualización: 6 de noviembre de 2026 · <a class="rel-link" href="https://softify.cl/changelog.html">Ver el changelog del Softify Setter</a></p>
     </div>
+
+    <!-- v1.2.1 -->
+    <article class="mb-8 bg-white rounded-lg shadow p-6">
+      <div class="flex items-start justify-between mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-purple-600">v1.2.1</h2>
+          <p class="text-sm text-gray-500">6 de noviembre de 2026</p>
+        </div>
+        <span class="badge-latest text-xs font-semibold px-3 py-1 rounded-full">Última versión</span>
+      </div>
+      <p class="text-gray-600 mb-4">El panel de operadores deja de mostrar identificadores numéricos y suma el historial por usuario.</p>
+      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
+      <ul class="space-y-2 mb-4">
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Identificador legible:</strong> cada conversación se muestra con <strong>@usuario y nombre</strong>, no con el identificador numérico interno, tanto en los hilos de supervisión como en el panel de administración.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Historial por usuario:</strong> el contexto previo se consolida por persona y se suma un reporte de conversaciones para revisión del equipo.</span></li>
+      </ul>
+      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Arreglado</h3>
+      <ul class="space-y-2">
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700"><strong>Credencial de Instagram renovada:</strong> el bot vuelve a enviar mensajes por Instagram después de que Meta invalidara la sesión.</span></li>
+      </ul>
+    </article>
+
+    <!-- v1.2.0 -->
+    <article class="mb-8 bg-white rounded-lg shadow p-6">
+      <div class="flex items-start justify-between mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-purple-600">v1.2.0</h2>
+          <p class="text-sm text-gray-500">5 de noviembre de 2026</p>
+        </div>
+        <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-3 py-1 rounded-full">Instagram en vivo</span>
+      </div>
+      <p class="text-gray-600 mb-4">Instagram pasa a producción con un cliente real y el bot suma el seguimiento automático de leads y el arranque con contexto histórico.</p>
+      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
+      <ul class="space-y-2 mb-4">
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Instagram en vivo:</strong> el bot atiende y responde por Instagram en una cuenta en producción, con la misma base de conocimiento que WhatsApp. Usa la ventana de mensajería de 24 h y no admite plantillas para reabrirla.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Seguimiento de leads:</strong> toques automáticos a <strong>1 h (texto)</strong>, <strong>12 h (audio)</strong>, <strong>24 h (sticker, enviado como imagen)</strong> y <strong>48 h (audio)</strong>. Los toques de 24 h y 48 h solo se envían si el cliente respondió y su mensaje reabrió la ventana.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Dos relojes:</strong> el seguimiento distingue cuándo calificó el lead (define el toque) del último mensaje del cliente (define si la ventana de 24 h está abierta).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Contexto histórico:</strong> el bot puede arrancar con el historial previo al lanzamiento, sembrado desde el export de Instagram, para no responder en frío a clientes que ya habían escrito. La memoria por conversación guarda los últimos <strong>20 mensajes</strong> con vigencia de <strong>7 días</strong>.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Video de metodología directo:</strong> cuando el cliente pregunta cómo funciona, el bot comparte el video él mismo, sin derivar a una persona.</span></li>
+      </ul>
+      <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Cambiado</h3>
+      <ul class="space-y-2">
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Convivencia con Manychat y automatizaciones externas:</strong> cuando otra herramienta o una persona responde por la misma cuenta, el bot detecta el eco, se calla y deja el chat en pausa para no duplicar la respuesta. Al terminar la intervención externa, retoma solo.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Mensajes en ráfaga:</strong> varios mensajes seguidos del mismo cliente se agrupan y se responden una sola vez, con una espera corta antes de contestar.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Reglas de silencio del seguimiento:</strong> no escribe si hay un operador activo, si el lead ya agendó, si la ventana está cerrada o si falta el material del toque.</span></li>
+      </ul>
+    </article>
 
     <!-- v1.1.0 -->
     <article class="mb-8 bg-white rounded-lg shadow p-6">
@@ -56,7 +103,7 @@
           <h2 class="text-xl font-bold text-purple-600">v1.1.0</h2>
           <p class="text-sm text-gray-500">16 de octubre de 2026</p>
         </div>
-        <span class="badge-latest text-xs font-semibold px-3 py-1 rounded-full">Última versión</span>
+        <span class="bg-purple-100 text-purple-700 text-xs font-semibold px-3 py-1 rounded-full">Setter completo</span>
       </div>
       <p class="text-gray-600 mb-4">El bot suma el <strong>Setter completo</strong>: además de atender, califica, agenda y deja el lead ordenado en el CRM.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
