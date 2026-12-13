@@ -65,10 +65,10 @@
   <header class="bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-3xl font-bold flex items-center gap-2">
-        <i class="fas fa-robot"></i>
+        <i class="fas fa-robot" aria-hidden="true"></i>
         <span>Softify Bot</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="index.html" class="hover:text-purple-200 transition-colors">Inicio</a>
         <a href="documentacion.html" class="text-white border-b-2 border-white pb-0.5">Documentación</a>
         <a href="configuracion.html" class="hover:text-purple-200 transition-colors">Configuración</a>
@@ -76,7 +76,7 @@
         <a href="roadmap.html" class="hover:text-purple-200 transition-colors">Roadmap</a>
         <a href="mailto:hola@softify.cl?subject=Demo%20Softify%20Bot" class="px-4 py-2 bg-white text-purple-600 rounded-md hover:bg-gray-100 transition-all font-medium">Solicitar demo</a>
       </nav>
-      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
         <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -87,7 +87,7 @@
   <main class="container mx-auto px-4 py-10 flex-grow max-w-5xl">
     <section class="text-center mb-12">
       <h1 class="text-4xl font-bold text-purple-600 mb-4">
-        <i class="fas fa-book-open mr-2"></i>
+        <i class="fas fa-book-open mr-2" aria-hidden="true"></i>
         Documentación Softify Bot
       </h1>
       <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
@@ -97,7 +97,7 @@
 
     <nav class="bg-purple-50 rounded-lg p-6 mb-10 border-l-4 border-purple-500">
       <h2 class="text-xl font-bold text-purple-700 mb-4">
-        <i class="fas fa-list mr-2"></i>Contenidos
+        <i class="fas fa-list mr-2" aria-hidden="true"></i>Contenidos
       </h2>
       <ol class="list-decimal list-inside space-y-2 text-purple-800">
         <li><a href="#instalacion" class="hover:text-purple-600 underline">Instalación y requisitos</a></li>
@@ -146,21 +146,21 @@
         <p class="text-gray-600 mb-4">Softify Bot opera en tres canales simultáneamente:</p>
         <div class="space-y-4">
           <div class="flex items-start gap-3">
-            <i class="fab fa-whatsapp text-green-500 text-2xl mt-1"></i>
+            <i class="fab fa-whatsapp text-green-500 text-2xl mt-1" aria-hidden="true"></i>
             <div>
               <h4 class="font-semibold text-gray-800">WhatsApp</h4>
               <p class="text-gray-600 text-sm">Canal principal. Soporta mensajes de texto, imágenes, product cards y quick replies. Los mensajes de carrito abandonado se envían por este canal.</p>
             </div>
           </div>
           <div class="flex items-start gap-3">
-            <i class="fab fa-instagram text-pink-500 text-2xl mt-1"></i>
+            <i class="fab fa-instagram text-pink-500 text-2xl mt-1" aria-hidden="true"></i>
             <div>
               <h4 class="font-semibold text-gray-800">Instagram</h4>
               <p class="text-gray-600 text-sm">Responde mensajes directos, solicitudes y menciones en historias. Detecta mensajes de todas las bandejas (General y Requests) mediante polling cada 15 minutos. Opera en producción con la ventana de mensajería de 24 h de Instagram: solo se puede responder dentro de las 24 h siguientes al último mensaje del cliente y la plataforma no admite plantillas para reabrirla.</p>
             </div>
           </div>
           <div class="flex items-start gap-3">
-            <i class="fab fa-facebook-messenger text-blue-500 text-2xl mt-1"></i>
+            <i class="fab fa-facebook-messenger text-blue-500 text-2xl mt-1" aria-hidden="true"></i>
             <div>
               <h4 class="font-semibold text-gray-800">Messenger</h4>
               <p class="text-gray-600 text-sm">Responde mensajes de la página de Facebook. Polling cada 15 minutos para capturar mensajes que no disparan webhook.</p>
@@ -395,21 +395,21 @@
         <h3 class="font-semibold text-gray-800 mb-3">Capas del Prompt</h3>
         <p class="text-gray-600 text-sm mb-4">Cada mensaje pasa por un pipeline de enriquecimiento antes de llegar al motor de respuestas: catálogo Shopify → perfil Klaviyo → contexto de campaña → FAQs aprendidas → respuesta.</p>
         <div class="bg-gray-50 rounded-lg p-4 mb-6 text-center">
-          <img src="img/bot_prompt_layers.svg" alt="Capas del Prompt - Softify Bot" class="mx-auto w-full max-w-2xl">
+          <img loading="lazy" src="img/bot_prompt_layers.svg" alt="Capas del Prompt - Softify Bot" class="mx-auto w-full max-w-2xl">
           <p class="text-xs text-gray-400 mt-2">Pipeline de enriquecimiento de contexto por mensaje</p>
         </div>
 
         <h3 class="font-semibold text-gray-800 mb-3">Sistema de Memoria</h3>
         <p class="text-gray-600 text-sm mb-4">Arquitectura de memoria con Redis como backend: contexto de conversación, historial de cliente, flags de estado y caché de catálogo.</p>
         <div class="bg-gray-50 rounded-lg p-4 mb-6 text-center">
-          <img src="img/bot_memory_architecture.svg" alt="Arquitectura de Memoria - Softify Bot" class="mx-auto w-full max-w-2xl">
+          <img loading="lazy" src="img/bot_memory_architecture.svg" alt="Arquitectura de Memoria - Softify Bot" class="mx-auto w-full max-w-2xl">
           <p class="text-xs text-gray-400 mt-2">Sistema de memoria con Redis para persistencia de contexto</p>
         </div>
 
         <h3 class="font-semibold text-gray-800 mb-3">Progressive Summarizer</h3>
         <p class="text-gray-600 text-sm mb-4">Las conversaciones largas se resumen progresivamente para mantener contexto sin saturar la ventana de tokens del motor de IA. Conversaciones recientes tienen detalle completo; las antiguas se comprimen.</p>
         <div class="bg-gray-50 rounded-lg p-4 mb-6 text-center">
-          <img src="img/bot_progressive_summarizer.svg" alt="Progressive Summarizer - Softify Bot" class="mx-auto w-full max-w-2xl">
+          <img loading="lazy" src="img/bot_progressive_summarizer.svg" alt="Progressive Summarizer - Softify Bot" class="mx-auto w-full max-w-2xl">
           <p class="text-xs text-gray-400 mt-2">Resumen progresivo de conversaciones largas</p>
         </div>
 
@@ -417,11 +417,11 @@
         <p class="text-gray-600 text-sm mb-4">Detección de carritos abandonados vía webhook de Shopify → enriquecimiento con datos de producto → notificación por WhatsApp dentro de ventana horaria configurable.</p>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <div class="bg-gray-50 rounded-lg p-4 text-center">
-            <img src="img/carrito_bot_contexto.svg" alt="Contexto del Bot en Carrito - Softify Bot" class="mx-auto w-full">
+            <img loading="lazy" src="img/carrito_bot_contexto.svg" alt="Contexto del Bot en Carrito - Softify Bot" class="mx-auto w-full">
             <p class="text-xs text-gray-400 mt-2">Contexto inyectado al bot durante recuperación de carrito</p>
           </div>
           <div class="bg-gray-50 rounded-lg p-4 text-center">
-            <img src="img/carrito_flujo_completo.svg" alt="Flujo Completo de Carrito - Softify Bot" class="mx-auto w-full">
+            <img loading="lazy" src="img/carrito_flujo_completo.svg" alt="Flujo Completo de Carrito - Softify Bot" class="mx-auto w-full">
             <p class="text-xs text-gray-400 mt-2">Flujo completo desde abandono hasta recuperación o fallback</p>
           </div>
         </div>
@@ -485,7 +485,7 @@
         </div>
       </div>
       <div class="mt-6 text-center text-sm text-gray-400">
-        <p>&copy; 2025 Softify. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
@@ -500,13 +500,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -526,7 +526,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';

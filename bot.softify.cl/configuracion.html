@@ -53,10 +53,10 @@
   <header class="bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-3xl font-bold flex items-center gap-2">
-        <i class="fas fa-robot"></i>
+        <i class="fas fa-robot" aria-hidden="true"></i>
         <span>Softify Bot</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="index.html" class="hover:text-purple-200 transition-colors">Inicio</a>
         <a href="configuracion.html" class="text-white border-b-2 border-white pb-0.5">Configuración</a>
         <a href="documentacion.html" class="hover:text-purple-200 transition-colors">Documentación</a>
@@ -64,7 +64,7 @@
         <a href="roadmap.html" class="hover:text-purple-200 transition-colors">Roadmap</a>
         <a href="mailto:hola@softify.cl?subject=Configuraci%C3%B3n%20Softify%20Bot" class="px-4 py-2 bg-white text-purple-600 rounded-md hover:bg-gray-100 transition-all font-medium">Solicitar demo</a>
       </nav>
-      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
         <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -75,10 +75,10 @@
   <main class="container mx-auto px-4 py-10 flex-grow max-w-5xl">
     <section class="text-center mb-12">
       <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-        <i class="fas fa-wand-magic-sparkles"></i> Servicio gestionado · listo en 2-3 días hábiles
+        <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i> Servicio gestionado · listo en 2-3 días hábiles
       </div>
       <h1 class="text-4xl font-bold text-purple-600 mb-4">
-        <i class="fas fa-sliders mr-2"></i>
+        <i class="fas fa-sliders mr-2" aria-hidden="true"></i>
         Configuración, handoff y precios
       </h1>
       <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
@@ -89,17 +89,17 @@
       </p>
       <div class="mt-8 flex justify-center gap-4 flex-wrap">
         <a href="mailto:hola@softify.cl?subject=Configuraci%C3%B3n%20Softify%20Bot" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors shadow-md">
-          <i class="fas fa-paper-plane mr-2"></i>Iniciar implementación
+          <i class="fas fa-paper-plane mr-2" aria-hidden="true"></i>Iniciar implementación
         </a>
         <a href="documentacion.html" class="px-6 py-3 border border-purple-600 text-purple-700 font-semibold rounded-lg hover:bg-purple-50 transition-colors">
-          <i class="fas fa-book mr-2"></i>Ver documentación técnica
+          <i class="fas fa-book mr-2" aria-hidden="true"></i>Ver documentación técnica
         </a>
       </div>
     </section>
 
     <nav class="bg-purple-50 rounded-lg p-6 mb-10 border-l-4 border-purple-500">
       <h2 class="text-xl font-bold text-purple-700 mb-4">
-        <i class="fas fa-list mr-2"></i>Contenidos
+        <i class="fas fa-list mr-2" aria-hidden="true"></i>Contenidos
       </h2>
       <ol class="list-decimal list-inside space-y-2 text-purple-800">
         <li><a href="#implementacion" class="hover:text-purple-600 underline">Cómo se implementa</a></li>
@@ -127,17 +127,17 @@
         <p class="text-gray-600 mb-4">Cada negocio corre en su propio entorno aislado dentro de nuestra plataforma. No compartes infraestructura ni datos con otras cuentas: tu catálogo, tu tono, tu base de conocimiento y tu configuración viven solo en tu entorno (multi-tenant).</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-screwdriver-wrench text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-screwdriver-wrench text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">Lo hacemos nosotros</h3>
             <p class="text-gray-600">Creamos tu entorno, conectamos canales, cargamos catálogo y conocimiento, escribimos el tono y activamos métricas.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-user-check text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-user-check text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">Lo aportas tú</h3>
             <p class="text-gray-600">Accesos, información de tu marca, políticas de atención, tu calendario y las decisiones de configuración.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-shield-halved text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-shield-halved text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">No tocas código</h3>
             <p class="text-gray-600">No hay servidores que administrar ni plugins que mantener. Nosotros operamos, tú supervisas.</p>
           </div>
@@ -153,7 +153,7 @@
       </h2>
       <div class="bg-white rounded-lg shadow p-6 space-y-6">
         <div>
-          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-plug text-purple-500 mr-2"></i>Accesos y cuentas</h3>
+          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-plug text-purple-500 mr-2" aria-hidden="true"></i>Accesos y cuentas</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-600">
             <li><strong>WhatsApp Business API (Meta)</strong>: número dedicado y cuenta de WhatsApp Business (WABA). Podemos migrar tu número actual o asignar uno nuevo.</li>
             <li><strong>Instagram Business</strong> vinculado a una página de Facebook, y <strong>página de Facebook</strong> para Messenger (si quieres multi-canal).</li>
@@ -163,7 +163,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-palette text-purple-500 mr-2"></i>Marca y tono</h3>
+          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-palette text-purple-500 mr-2" aria-hidden="true"></i>Marca y tono</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-600">
             <li>Nombre con el que firma el bot (o sin firma).</li>
             <li>Personalidad: cercano, formal, técnico, directo.</li>
@@ -172,7 +172,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-circle-info text-purple-500 mr-2"></i>Conocimiento del negocio (va en Notion)</h3>
+          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-circle-info text-purple-500 mr-2" aria-hidden="true"></i>Conocimiento del negocio (va en Notion)</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-600">
             <li>Oferta y servicios, diferenciadores, casos de éxito.</li>
             <li>Preguntas frecuentes reales (las que más te escriben).</li>
@@ -181,7 +181,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-calendar-check text-purple-500 mr-2"></i>Agendamiento (si usas el modo setter)</h3>
+          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-calendar-check text-purple-500 mr-2" aria-hidden="true"></i>Agendamiento (si usas el modo setter)</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-600">
             <li>Qué hace que un prospecto esté "calificado" (criterios de cualificación).</li>
             <li>Días y horarios disponibles para reuniones, duración y con quién se agenda.</li>
@@ -189,7 +189,7 @@
           </ul>
         </div>
         <div>
-          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-headset text-purple-500 mr-2"></i>Operación y escalamiento humano</h3>
+          <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-headset text-purple-500 mr-2" aria-hidden="true"></i>Operación y escalamiento humano</h3>
           <ul class="list-disc list-inside space-y-1 text-gray-600">
             <li>Horario de atención y qué debe responder el bot fuera de horario.</li>
             <li>Quién recibe los escalamientos y por dónde (ver sección 5).</li>
@@ -237,19 +237,19 @@
         <p class="text-gray-600 mb-4">Además de atender consultas, el bot puede operar como <strong>setter</strong>: un agendador de reuniones con prospectos que conversa, califica y reserva la reunión sin intervención humana.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div class="bg-purple-50 rounded-lg p-4">
-            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-filter text-purple-600 mr-2"></i>Califica</h3>
+            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-filter text-purple-600 mr-2" aria-hidden="true"></i>Califica</h3>
             <p class="text-gray-600">Hace las preguntas de cualificación que definas (industria, tamaño, necesidad, presupuesto, urgencia) y descarta o prioriza leads.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-calendar-plus text-purple-600 mr-2"></i>Agenda</h3>
+            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-calendar-plus text-purple-600 mr-2" aria-hidden="true"></i>Agenda</h3>
             <p class="text-gray-600">Consulta tu disponibilidad en el calendario conectado, propone horarios y reserva la reunión (Zoom/Meet) directo en tu agenda.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-bell text-purple-600 mr-2"></i>Confirma y recuerda</h3>
+            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-bell text-purple-600 mr-2" aria-hidden="true"></i>Confirma y recuerda</h3>
             <p class="text-gray-600">Confirma la reunión, manda el link y envía recordatorios para bajar el no-show.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-database text-purple-600 mr-2"></i>Registra el lead</h3>
+            <h3 class="font-semibold text-gray-800 mb-2"><i class="fas fa-database text-purple-600 mr-2" aria-hidden="true"></i>Registra el lead</h3>
             <p class="text-gray-600">Deja el lead y el resumen de la conversación en tu CRM o en Notion, con todos los datos recogidos.</p>
           </div>
         </div>
@@ -268,7 +268,7 @@
       <div class="bg-white rounded-lg shadow p-6">
         <p class="text-gray-600 mb-4">El bot escala a tu equipo cuando el cliente pide una persona, cuando el caso es complejo, o cuando el setter cierra y hay que confirmar. Definimos <strong>dos modelos</strong>; partimos con <strong>Chatwoot</strong> (bandeja con UI).</p>
 
-        <h3 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i class="fab fa-slack text-purple-600"></i> Modelo A — Slack, sin interfaz extra (0-UI) · alternativa</h3>
+        <h3 class="font-semibold text-gray-800 mb-2 flex items-center gap-2"><i class="fab fa-slack text-purple-600" aria-hidden="true"></i> Modelo A — Slack, sin interfaz extra (0-UI) · alternativa</h3>
         <ul class="list-disc list-inside space-y-1 text-gray-600 mb-2">
           <li>El bot abre un <strong>hilo en Slack</strong> (canal o DM del equipo) con el contexto completo: historial de la conversación, canal, teléfono y el motivo del escalamiento.</li>
           <li>Tu equipo responde <strong>desde Slack</strong> y el bot publica esa respuesta en el canal del cliente (WhatsApp/Instagram/Messenger).</li>
@@ -276,7 +276,7 @@
           <li>Ideal si tu equipo vive en Slack y quieres <strong>cero herramientas nuevas</strong>.</li>
         </ul>
 
-        <h3 class="font-semibold text-gray-800 mb-3 mt-6 flex items-center gap-2"><i class="fas fa-comments text-purple-600"></i> Modelo B — Chatwoot (open source) · <span class="text-purple-700 font-bold">por defecto</span></h3>
+        <h3 class="font-semibold text-gray-800 mb-3 mt-6 flex items-center gap-2"><i class="fas fa-comments text-purple-600" aria-hidden="true"></i> Modelo B — Chatwoot (open source) · <span class="text-purple-700 font-bold">por defecto</span></h3>
         <ul class="list-disc list-inside space-y-1 text-gray-600 mb-2">
           <li><strong>Chatwoot</strong> es una bandeja omnicanal open source (self-hosted, licencia MIT/AGPL, gratis) que se conecta a la WhatsApp Cloud API y a Slack.</li>
           <li>Da asignación de conversaciones, macros, etiquetas y reportes de equipo — una UI real de agentes.</li>
@@ -299,17 +299,17 @@
         <p class="text-gray-600 mb-4">El bot no se configura con un panel propio: su conocimiento vive en <strong>Notion</strong>. Ahí escribes y actualizas la información, y un sincronizador la baja al bot automáticamente. Es requisito del servicio.</p>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm mb-4">
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-pen-to-square text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-pen-to-square text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">Escribes en Notion</h3>
             <p class="text-gray-600">Tú o tu equipo editan una base de datos por temas (preguntas y respuestas, políticas, oferta).</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-rotate text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-rotate text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">Sincronización</h3>
             <p class="text-gray-600">Un sync baja el contenido al bot (cada tema por separado). Se puede programar o correr a demanda.</p>
           </div>
           <div class="bg-purple-50 rounded-lg p-4">
-            <i class="fas fa-toggle-on text-purple-600 text-xl mb-2"></i>
+            <i class="fas fa-toggle-on text-purple-600 text-xl mb-2" aria-hidden="true"></i>
             <h3 class="font-semibold text-gray-800 mb-1">Control por tema</h3>
             <p class="text-gray-600">Cada tema trae <strong>"Ocultar"</strong> (para desactivarlo) y <strong>"Vigencia hasta"</strong> (para que caduque solo, ideal para promos).</p>
           </div>
@@ -383,7 +383,7 @@
     <!-- Alcance por plan -->
     <section id="alcance" class="mb-12">
       <h2 class="text-2xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-        <i class="fas fa-layer-group text-purple-600"></i>
+        <i class="fas fa-layer-group text-purple-600" aria-hidden="true"></i>
         Alcance por plan
       </h2>
       <div class="bg-white rounded-lg shadow p-6">
@@ -562,7 +562,7 @@
       <h2 class="text-2xl font-bold mb-3">¿Listo para poner en marcha tu setter?</h2>
       <p class="text-purple-100 mb-6 max-w-2xl mx-auto">Conversa con el bot y en 2-3 días hábiles está calificando y agendando por ti.</p>
       <a href="mailto:hola@softify.cl?subject=Configuraci%C3%B3n%20Softify%20Bot" class="inline-block px-6 py-3 bg-white text-purple-700 font-semibold rounded-lg hover:bg-gray-100 transition-colors shadow-md">
-        <i class="fas fa-envelope mr-2"></i>Escribir a hola@softify.cl
+        <i class="fas fa-envelope mr-2" aria-hidden="true"></i>Escribir a hola@softify.cl
       </a>
     </section>
   </main>
@@ -585,7 +585,7 @@
         </div>
       </div>
       <div class="mt-6 text-center text-sm text-gray-400">
-        <p>&copy; 2025 Softify. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
@@ -600,13 +600,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -626,7 +626,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';
