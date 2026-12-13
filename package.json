@@ -1,0 +1,13 @@
+{
+  "name": "softify-web",
+  "private": true,
+  "type": "module",
+  "description": "Sitio estático de Softify (softify.cl y subdominios de producto)",
+  "scripts": {
+    "check": "node scripts/check-site.mjs",
+    "sitemaps": "node scripts/generate-sitemaps.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
