@@ -66,7 +66,33 @@
           "@type": "Organization",
           "name": "Softify",
           "url": "https://softify.cl"
-        }
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "FreshStock Free",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://freshstockfifo.softify.cl/#planes"
+          },
+          {
+            "@type": "Offer",
+            "name": "FreshStock Pro",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://freshstockfifo.softify.cl/#planes"
+          },
+          {
+            "@type": "Offer",
+            "name": "FreshStock Plus",
+            "price": "49",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://freshstockfifo.softify.cl/#planes"
+          }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -84,7 +110,7 @@
             "name": "¿Puedo transferir lotes entre sucursales o bodegas?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Sí. Creas la transferencia desde FreshStock, que te sugiere qué lotes usar (primero el que vence antes) y la crea en Shopify. La recepción, total o parcial, genera lotes en la bodega de destino con el mismo número, vencimiento y costo del lote de origen. Hoy cada transferencia mueve una sola variante."
+              "text": "Sí. Creás la transferencia desde FreshStock, que te sugiere qué lotes usar (primero el que vence antes) y la crea en Shopify. La recepción, total o parcial, genera lotes en la bodega de destino con el mismo número, vencimiento y costo del lote de origen. Hoy cada transferencia mueve una sola variante."
             }
           },
           {
@@ -92,7 +118,7 @@
             "name": "¿Cómo funciona el conteo de inventario por lote?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Abres una sesión de conteo para una bodega, cuentas con la cámara del celular, un lector de códigos o a mano, y FreshStock compara lo esperado con lo contado por lote y vencimiento. Puedes asignar un responsable, filtrar por proveedor o categoría, revisar las diferencias antes de aplicar y exportar el resultado a CSV."
+              "text": "Abrís una sesión de conteo para una bodega, contás con la cámara del celular, un lector de códigos o a mano, y FreshStock compara lo esperado con lo contado por lote y vencimiento. Podés asignar un responsable, filtrar por proveedor o categoría, revisar las diferencias antes de aplicar y exportar el resultado a CSV."
             }
           },
           {
@@ -100,7 +126,15 @@
             "name": "¿Cómo funcionan las ofertas por vencimiento?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Eliges un lote próximo a vencer, el porcentaje de descuento y las fechas de inicio y fin. FreshStock aplica el descuento en Shopify y restaura el precio cuando termina la oferta."
+              "text": "Elegís un lote próximo a vencer, el porcentaje de descuento y las fechas de inicio y fin. FreshStock aplica el descuento en Shopify y restaura el precio cuando termina la oferta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cuánto cuesta FreshStock FIFO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hay un plan Free (1 bodega y lotes para hasta 50 variantes), Pro por US$19 al mes y Plus por US$49 al mes. Pro y Plus incluyen 14 días de prueba, que se ofrece una vez por tienda. El cobro lo hace Shopify, en dólares."
             }
           },
           {
@@ -108,7 +142,7 @@
             "name": "¿Me avisa por email cuando algo está por vencer?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hoy las alertas se ven dentro de la app (dashboard y listado de vencimientos), en cinco niveles de urgencia con umbrales configurables. Las alertas por email están en evaluación; puedes seguirlas en el roadmap."
+              "text": "Hoy las alertas se ven dentro de la app (dashboard y listado de vencimientos), en cinco niveles de urgencia con umbrales configurables. Las alertas por email están en evaluación; podés seguirlas en el roadmap."
             }
           },
           {
@@ -149,6 +183,7 @@
       </a>
       <nav id="main-nav" aria-label="Principal" class="gap-6 items-center text-sm font-medium">
         <a href="index.html" aria-current="page" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+        <a href="#planes" class="hover:text-green-200 transition-colors">Planes</a>
         <a href="docs/index.html" class="hover:text-green-200 transition-colors">Documentación</a>
         <a href="changelog.html" class="hover:text-green-200 transition-colors">Changelog</a>
         <a href="roadmap.html" class="hover:text-green-200 transition-colors">Roadmap</a>
@@ -250,6 +285,48 @@
       <p class="text-center text-gray-700 mt-8">Ideal para alimentos, cosméticos, medicamentos y cualquier producto con fecha de vencimiento.</p>
     </section>
 
+    <section id="planes" aria-labelledby="planes-titulo" class="mb-14">
+      <h2 id="planes-titulo" class="text-2xl font-bold text-gray-800 text-center mb-2">Planes</h2>
+      <p class="text-gray-700 text-center max-w-2xl mx-auto mb-8">Empieza gratis. Los planes Pro y Plus incluyen 14 días de prueba y se cobran en dólares (USD) por Shopify, a nombre de Softify.</p>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <article class="bg-white rounded-xl shadow-lg p-8 flex flex-col border border-gray-200">
+          <h3 class="text-xl font-bold text-gray-800">Free</h3>
+          <p class="text-gray-700 mt-1">Para empezar con una bodega.</p>
+          <p class="mt-4"><span class="text-4xl font-bold text-gray-900">US$0</span> <span class="text-gray-600"></span></p>
+          <ul class="mt-6 space-y-2 text-gray-700 flex-grow">
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>1 bodega</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Lotes para hasta 50 variantes</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Alertas de vencimiento en la app</span></li>
+          </ul>
+          <a href="https://apps.shopify.com/freshstock-fifo" class="mt-8 text-center px-6 py-3 border border-green-700 text-green-800 hover:bg-green-50 font-semibold rounded-lg transition-colors">Instalar gratis</a>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 flex flex-col border-2 border-green-700">
+          <h3 class="text-xl font-bold text-gray-800">Pro <span class="ml-2 text-xs font-semibold bg-green-100 text-green-800 px-2 py-0.5 rounded-full align-middle">Recomendado</span></h3>
+          <p class="text-gray-700 mt-1">Para tiendas con varias bodegas.</p>
+          <p class="mt-4"><span class="text-4xl font-bold text-gray-900">US$19</span> <span class="text-gray-600">/ mes</span></p>
+          <ul class="mt-6 space-y-2 text-gray-700 flex-grow">
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Bodegas y variantes ilimitadas</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Ofertas automáticas por vencimiento</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Conteos de inventario por lote</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Transferencias por lote entre sucursales</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Exportaciones CSV</span></li>
+          </ul>
+          <a href="https://apps.shopify.com/freshstock-fifo" class="mt-8 text-center px-6 py-3 bg-green-700 text-white hover:bg-green-800 font-semibold rounded-lg transition-colors">Probar 14 días</a>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 flex flex-col border border-gray-200">
+          <h3 class="text-xl font-bold text-gray-800">Plus</h3>
+          <p class="text-gray-700 mt-1">Para equipos con varios usuarios.</p>
+          <p class="mt-4"><span class="text-4xl font-bold text-gray-900">US$49</span> <span class="text-gray-600">/ mes</span></p>
+          <ul class="mt-6 space-y-2 text-gray-700 flex-grow">
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Todo lo de Pro</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-700 mt-1" aria-hidden="true"></i><span>Control de acceso por usuario y bodega</span></li>
+          </ul>
+          <a href="https://apps.shopify.com/freshstock-fifo" class="mt-8 text-center px-6 py-3 border border-green-700 text-green-800 hover:bg-green-50 font-semibold rounded-lg transition-colors">Probar 14 días</a>
+        </article>
+      </div>
+      <p class="text-center text-sm text-gray-600 mt-6">Precios en USD por 30 días. La prueba gratuita de 14 días se ofrece una vez por tienda.</p>
+    </section>
+
     <section aria-labelledby="faq" class="mb-14 max-w-3xl mx-auto">
       <h2 id="faq" class="text-2xl font-bold text-gray-800 text-center mb-6">Preguntas frecuentes</h2>
       <div class="space-y-3">
@@ -272,6 +349,10 @@
         <details class="bg-white rounded-lg shadow p-5">
           <summary class="font-semibold text-gray-800 cursor-pointer">¿Me avisa por email cuando algo está por vencer?</summary>
           <p class="text-gray-700 mt-3 leading-relaxed">Hoy las alertas se ven dentro de la app (dashboard y listado de vencimientos), en cinco niveles de urgencia con umbrales configurables. Las alertas por email están en evaluación; puedes seguirlas en el roadmap. <a href="roadmap.html" class="text-green-800 underline">Ver roadmap</a>.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Cuánto cuesta FreshStock FIFO?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">Hay un plan Free (1 bodega y lotes para hasta 50 variantes), Pro por US$19 al mes y Plus por US$49 al mes. Pro y Plus incluyen 14 días de prueba, que se ofrece una vez por tienda. El cobro lo hace Shopify, en dólares. <a href="#planes" class="text-green-800 underline">Ver planes</a>.</p>
         </details>
         <details class="bg-white rounded-lg shadow p-5">
           <summary class="font-semibold text-gray-800 cursor-pointer">¿Qué datos de mi tienda usa la app?</summary>
