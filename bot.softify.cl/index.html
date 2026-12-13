@@ -88,10 +88,10 @@
   <header class="bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-3xl font-bold flex items-center gap-2">
-        <i class="fas fa-robot"></i>
+        <i class="fas fa-robot" aria-hidden="true"></i>
         <span>Softify Bot</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
         <a href="documentacion.html" class="hover:text-purple-200 transition-colors">Documentación</a>
         <a href="configuracion.html" class="hover:text-purple-200 transition-colors">Configuración</a>
@@ -100,7 +100,7 @@
         <a href="mailto:hola@softify.cl?subject=Demo%20Softify%20Bot" class="px-4 py-2 bg-white text-purple-600 rounded-md hover:bg-gray-100 transition-all font-medium">Solicitar demo</a>
       </nav>
         <!-- Hamburger button -->
-        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
           <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -111,7 +111,7 @@
   <main class="container mx-auto px-4 py-10 flex-grow">
     <section class="text-center mb-12 max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 bg-purple-100 text-purple-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-        <i class="fab fa-whatsapp"></i> WhatsApp + Instagram en vivo + Messenger
+        <i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp + Instagram en vivo + Messenger
       </div>
       <h1 class="text-3xl font-bold text-purple-600 mb-4">Atención al cliente multi-canal con IA, integrada a tu Shopify</h1>
       <p class="text-gray-600 text-lg leading-relaxed">
@@ -121,10 +121,10 @@
       </p>
       <div class="mt-8 flex justify-center gap-4 flex-wrap">
         <a href="mailto:hola@softify.cl?subject=Demo%20Softify%20Bot" class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors shadow-md">
-          <i class="fas fa-play mr-2"></i>Solicitar demo
+          <i class="fas fa-play mr-2" aria-hidden="true"></i>Solicitar demo
         </a>
         <a href="documentacion.html" class="px-6 py-3 border border-purple-600 text-purple-700 font-semibold rounded-lg hover:bg-purple-50 transition-colors">
-          <i class="fas fa-book mr-2"></i>Ver documentación
+          <i class="fas fa-book mr-2" aria-hidden="true"></i>Ver documentación
         </a>
       </div>
     </section>
@@ -134,7 +134,7 @@
         <!-- Multi-canal -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-comments"></i>
+            <i class="fas fa-comments" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Multi-Canal</h3>
           <p class="text-gray-600 leading-relaxed">WhatsApp, Instagram y Messenger en un solo bot. Instagram ya opera en producción, con conversaciones reales y ventana de mensajería de 24 h. Tus clientes te escriben por donde quieran y el bot responde consistente con tu catálogo y tono de marca.</p>
@@ -142,7 +142,7 @@
         <!-- Carrito Abandonado -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-cart-shopping"></i>
+            <i class="fas fa-cart-shopping" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Recupera Carritos</h3>
           <p class="text-gray-600 leading-relaxed">Mensajes automáticos por WhatsApp a clientes que abandonaron su carrito. Con delay inteligente, límite diario y respeto por horarios. Recupera ventas sin ser invasivo.</p>
@@ -150,7 +150,7 @@
         <!-- Catálogo Inteligente -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-magnifying-glass"></i>
+            <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Catálogo Inteligente</h3>
           <p class="text-gray-600 leading-relaxed">El bot busca en tu catálogo real de Shopify. Si el cliente pregunta por "crema hidratante piel grasa", encuentra los productos que corresponden. Si no hay match, lo dice directo — no inventa.</p>
@@ -158,7 +158,7 @@
         <!-- Personalización -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-user-gear"></i>
+            <i class="fas fa-user-gear" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Personalización por Cliente</h3>
           <p class="text-gray-600 leading-relaxed">Si el cliente da su email, el bot cruza con Klaviyo y personaliza: "Vi que tienes piel mixta, esta crema te puede ir mejor". Respuestas que cierran ventas.</p>
@@ -166,7 +166,7 @@
         <!-- Campañas -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-bullhorn"></i>
+            <i class="fas fa-bullhorn" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Modo Campaña</h3>
           <p class="text-gray-600 leading-relaxed">Activa contexto de campaña para Cyber Days, lanzamientos o fechas especiales. El bot responde con promos activas, condiciones y urgencia. Probado con 88 mensajes en Cyber Junio.</p>
@@ -174,7 +174,7 @@
         <!-- Handoff -->
         <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
           <div class="text-purple-500 text-4xl mb-4">
-            <i class="fas fa-headset"></i>
+            <i class="fas fa-headset" aria-hidden="true"></i>
           </div>
           <h3 class="text-2xl font-bold text-gray-800 mb-3">Handoff Inteligente</h3>
           <p class="text-gray-600 leading-relaxed">Cuando el bot no puede resolver — reclamo, caso complejo, cliente insiste — escala al equipo humano por Slack. Sin dejar al cliente botado.</p>
@@ -229,12 +229,12 @@
           Si la consulta requiere atención humana, escala a tu equipo por Slack.
         </p>
         <a href="mailto:hola@softify.cl?subject=Demo%20Softify%20Bot" class="inline-block mt-2 mb-4 px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors shadow-md">
-          <i class="fas fa-play mr-2"></i>Solicitar una demo
+          <i class="fas fa-play mr-2" aria-hidden="true"></i>Solicitar una demo
         </a>
         <br>
         <a href="politicas-privacidad.html" class="inline-flex items-center text-purple-600 hover:text-purple-800 text-sm mt-2">
           Conoce más sobre nuestra política de privacidad
-          <i class="fas fa-arrow-right ml-2"></i>
+          <i class="fas fa-arrow-right ml-2" aria-hidden="true"></i>
         </a>
       </div>
     </section>
@@ -258,7 +258,7 @@
         </div>
       </div>
       <div class="mt-6 text-center text-sm text-gray-400">
-        <p>&copy; 2025 Softify. Todos los derechos reservados.</p>
+        <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
@@ -273,13 +273,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -299,7 +299,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';

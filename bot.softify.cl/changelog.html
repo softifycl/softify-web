@@ -41,10 +41,10 @@
   <header class="bg-gradient-to-r from-purple-700 to-purple-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
-        <i class="fas fa-robot"></i>
+        <i class="fas fa-robot" aria-hidden="true"></i>
         <span>Softify Bot</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="index.html" class="hover:text-purple-200 transition-colors">Inicio</a>
         <a href="documentacion.html" class="hover:text-purple-200 transition-colors">Documentación</a>
         <a href="configuracion.html" class="hover:text-purple-200 transition-colors">Configuración</a>
@@ -52,7 +52,7 @@
         <a href="roadmap.html" class="hover:text-purple-200 transition-colors">Roadmap</a>
         <a href="mailto:hola@softify.cl?subject=Demo%20Softify%20Bot" class="px-4 py-2 bg-white text-purple-600 rounded-md hover:bg-gray-100 transition-all font-medium">Solicitar demo</a>
       </nav>
-      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
         <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
         <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -79,12 +79,12 @@
       <p class="text-gray-600 mb-4">El panel de operadores deja de mostrar identificadores numéricos y suma el historial por usuario.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Identificador legible:</strong> cada conversación se muestra con <strong>@usuario y nombre</strong>, no con el identificador numérico interno, tanto en los hilos de supervisión como en el panel de administración.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Historial por usuario:</strong> el contexto previo se consolida por persona y se suma un reporte de conversaciones para revisión del equipo.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Identificador legible:</strong> cada conversación se muestra con <strong>@usuario y nombre</strong>, no con el identificador numérico interno, tanto en los hilos de supervisión como en el panel de administración.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Historial por usuario:</strong> el contexto previo se consolida por persona y se suma un reporte de conversaciones para revisión del equipo.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Arreglado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700"><strong>Credencial de Instagram renovada:</strong> el bot vuelve a enviar mensajes por Instagram después de que Meta invalidara la sesión.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Credencial de Instagram renovada:</strong> el bot vuelve a enviar mensajes por Instagram después de que Meta invalidara la sesión.</span></li>
       </ul>
     </article>
 
@@ -100,17 +100,17 @@
       <p class="text-gray-600 mb-4">Instagram pasa a producción con un cliente real y el bot suma el seguimiento automático de leads y el arranque con contexto histórico.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Instagram en vivo:</strong> el bot atiende y responde por Instagram en una cuenta en producción, con la misma base de conocimiento que WhatsApp. Usa la ventana de mensajería de 24 h y no admite plantillas para reabrirla.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Seguimiento de leads:</strong> toques automáticos a <strong>1 h (texto)</strong>, <strong>12 h (audio)</strong>, <strong>24 h (sticker, enviado como imagen)</strong> y <strong>48 h (audio)</strong>. Los toques de 24 h y 48 h solo se envían si el cliente respondió y su mensaje reabrió la ventana.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Dos relojes:</strong> el seguimiento distingue cuándo calificó el lead (define el toque) del último mensaje del cliente (define si la ventana de 24 h está abierta).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Contexto histórico:</strong> el bot puede arrancar con el historial previo al lanzamiento, sembrado desde el export de Instagram, para no responder en frío a clientes que ya habían escrito. La memoria por conversación guarda los últimos <strong>20 mensajes</strong> con vigencia de <strong>7 días</strong>.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Video de metodología directo:</strong> cuando el cliente pregunta cómo funciona, el bot comparte el video él mismo, sin derivar a una persona.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Instagram en vivo:</strong> el bot atiende y responde por Instagram en una cuenta en producción, con la misma base de conocimiento que WhatsApp. Usa la ventana de mensajería de 24 h y no admite plantillas para reabrirla.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Seguimiento de leads:</strong> toques automáticos a <strong>1 h (texto)</strong>, <strong>12 h (audio)</strong>, <strong>24 h (sticker, enviado como imagen)</strong> y <strong>48 h (audio)</strong>. Los toques de 24 h y 48 h solo se envían si el cliente respondió y su mensaje reabrió la ventana.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Dos relojes:</strong> el seguimiento distingue cuándo calificó el lead (define el toque) del último mensaje del cliente (define si la ventana de 24 h está abierta).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Contexto histórico:</strong> el bot puede arrancar con el historial previo al lanzamiento, sembrado desde el export de Instagram, para no responder en frío a clientes que ya habían escrito. La memoria por conversación guarda los últimos <strong>20 mensajes</strong> con vigencia de <strong>7 días</strong>.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Video de metodología directo:</strong> cuando el cliente pregunta cómo funciona, el bot comparte el video él mismo, sin derivar a una persona.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Cambiado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Convivencia con Manychat y automatizaciones externas:</strong> cuando otra herramienta o una persona responde por la misma cuenta, el bot detecta el eco, se calla y deja el chat en pausa para no duplicar la respuesta. Al terminar la intervención externa, retoma solo.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Mensajes en ráfaga:</strong> varios mensajes seguidos del mismo cliente se agrupan y se responden una sola vez, con una espera corta antes de contestar.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700"><strong>Reglas de silencio del seguimiento:</strong> no escribe si hay un operador activo, si el lead ya agendó, si la ventana está cerrada o si falta el material del toque.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Convivencia con Manychat y automatizaciones externas:</strong> cuando otra herramienta o una persona responde por la misma cuenta, el bot detecta el eco, se calla y deja el chat en pausa para no duplicar la respuesta. Al terminar la intervención externa, retoma solo.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Mensajes en ráfaga:</strong> varios mensajes seguidos del mismo cliente se agrupan y se responden una sola vez, con una espera corta antes de contestar.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Reglas de silencio del seguimiento:</strong> no escribe si hay un operador activo, si el lead ya agendó, si la ventana está cerrada o si falta el material del toque.</span></li>
       </ul>
     </article>
 
@@ -126,14 +126,14 @@
       <p class="text-gray-600 mb-4">El bot suma el <strong>Setter completo</strong>: además de atender, califica, agenda y deja el lead ordenado en el CRM.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Integración con CRM</strong> (EspoCRM, <code>crm.softify.cl</code>): el bot lee la ficha y el historial del contacto y escribe la etapa y una nota al cerrar la conversación o al alcanzar un hito. Si el CRM falla, no responde o el contacto no existe, el bot <strong>nunca se bloquea</strong>.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Resumen estructurado en la ficha</strong>: quién es, motivo, necesidad, oferta mostrada, etapa, próximos pasos y fecha.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Flujo Lead → Cuenta + Contacto → Oportunidad</strong> al calificar.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Agendador de ventas (beta)</strong>: ofrece <strong>horarios reales</strong> según la disponibilidad del calendario y <strong>crea el evento</strong> al elegir el cliente (Lun–Vie 10:00–12:00 y 15:00–17:00, slots de 30 min, <code>America/Santiago</code>).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Conector de pipeline</strong>: escribe producto, plan, etapa de venta y canal de origen en el CRM (<code>cProducto</code>, <code>cPlan</code>, <code>cEtapaVenta</code>, <code>cCanalFuente</code>).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Branding Softify</strong> en las apps de soporte: CRM (<code>crm.softify.cl</code>) y Firma electrónica (<code>firma.softify.cl</code>) con nombre, logo, tema y remitentes propios.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Integración con CRM</strong> (EspoCRM, <code>crm.softify.cl</code>): el bot lee la ficha y el historial del contacto y escribe la etapa y una nota al cerrar la conversación o al alcanzar un hito. Si el CRM falla, no responde o el contacto no existe, el bot <strong>nunca se bloquea</strong>.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Resumen estructurado en la ficha</strong>: quién es, motivo, necesidad, oferta mostrada, etapa, próximos pasos y fecha.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Flujo Lead → Cuenta + Contacto → Oportunidad</strong> al calificar.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Agendador de ventas (beta)</strong>: ofrece <strong>horarios reales</strong> según la disponibilidad del calendario y <strong>crea el evento</strong> al elegir el cliente (Lun–Vie 10:00–12:00 y 15:00–17:00, slots de 30 min, <code>America/Santiago</code>).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Conector de pipeline</strong>: escribe producto, plan, etapa de venta y canal de origen en el CRM (<code>cProducto</code>, <code>cPlan</code>, <code>cEtapaVenta</code>, <code>cCanalFuente</code>).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Branding Softify</strong> en las apps de soporte: CRM (<code>crm.softify.cl</code>) y Firma electrónica (<code>firma.softify.cl</code>) con nombre, logo, tema y remitentes propios.</span></li>
       </ul>
-      <p class="text-sm text-gray-500"><i class="fas fa-circle-info text-gray-400 mr-1"></i>CRM y agendador fueron probados contra el CRM y el calendario reales; su operación en vivo con el bot queda sujeta a la configuración del entorno.</p>
+      <p class="text-sm text-gray-500"><i class="fas fa-circle-info text-gray-400 mr-1" aria-hidden="true"></i>CRM y agendador fueron probados contra el CRM y el calendario reales; su operación en vivo con el bot queda sujeta a la configuración del entorno.</p>
     </article>
 
     <!-- v1.0.0 -->
@@ -148,12 +148,12 @@
       <p class="text-gray-600 mb-4">Punto de partida del <strong>Setter</strong>: el bot de atención pasa a incluir la función de ventas (califica y agenda) en el mismo agente.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Base de conocimiento del producto Softify Setter</strong>: qué es, flujo completo (calificar → agendar → confirmar), modos de uso (Setter / Soporte / Mixto), planes y precios (Starter / Pro / Business), add-ons, cliente ideal (ICP) y anti-ICP, y reglas <strong>anti-alucinación</strong> para no inventar precios ni capacidades.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Prompt mixto soporte + setter</strong>: el mismo bot atiende soporte y cumple función de setter según el caso.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Base de conocimiento del producto Softify Setter</strong>: qué es, flujo completo (calificar → agendar → confirmar), modos de uso (Setter / Soporte / Mixto), planes y precios (Starter / Pro / Business), add-ons, cliente ideal (ICP) y anti-ICP, y reglas <strong>anti-alucinación</strong> para no inventar precios ni capacidades.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Prompt mixto soporte + setter</strong>: el mismo bot atiende soporte y cumple función de setter según el caso.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Cambiado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700">Deploy de la base de conocimiento y el prompt a producción (healthcheck <code>/status</code> OK).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Deploy de la base de conocimiento y el prompt a producción (healthcheck <code>/status</code> OK).</span></li>
       </ul>
     </article>
 
@@ -167,13 +167,13 @@
       </div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Identidad y tono humano</strong>: nunca se autodeclara bot/asistente, escribe <strong>sin markdown</strong>, sin signos dobles, una idea por mensaje.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Imágenes de clientes</strong> enviadas por WhatsApp llegan correctamente al hilo de supervisión del equipo.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Identidad y tono humano</strong>: nunca se autodeclara bot/asistente, escribe <strong>sin markdown</strong>, sin signos dobles, una idea por mensaje.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Imágenes de clientes</strong> enviadas por WhatsApp llegan correctamente al hilo de supervisión del equipo.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Arreglado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700">Identidad coherente: el bot nunca impersona a personas del equipo y deriva al desarrollador cuando corresponde.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700">Codificación UTF-8 en los textos de respuesta y aislamiento del upsell por cliente.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Identidad coherente: el bot nunca impersona a personas del equipo y deriva al desarrollador cuando corresponde.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Codificación UTF-8 en los textos de respuesta y aislamiento del upsell por cliente.</span></li>
       </ul>
     </article>
 
@@ -187,11 +187,11 @@
       </div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700">Template de <strong>upgrade a plan de pago</strong> y aviso al equipo cuando un cliente sube de plan.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Template de <strong>upgrade a plan de pago</strong> y aviso al equipo cuando un cliente sube de plan.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Arreglado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700">Se eliminó el mensaje de fallback intermitente (validación del hilo) y se corrigió el modelo de IA.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Se eliminó el mensaje de fallback intermitente (validación del hilo) y se corrigió el modelo de IA.</span></li>
       </ul>
     </article>
 
@@ -205,15 +205,15 @@
       </div>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Template de reactivación a 24 h</strong> para retomar conversaciones.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Template de reactivación a 24 h</strong> para retomar conversaciones.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Cambiado</h3>
       <ul class="space-y-2 mb-4">
-        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1"></i><span class="text-gray-700">Identificador WABA de Softify correcto y nombre del modelo de IA actualizado.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-sync-alt text-purple-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Identificador WABA de Softify correcto y nombre del modelo de IA actualizado.</span></li>
       </ul>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Arreglado</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1"></i><span class="text-gray-700"><strong>Aislamiento multi-cliente</strong>: el bot filtra los eventos por número e ignora los de otros negocios; restauración de UTF-8.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-wrench text-amber-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Aislamiento multi-cliente</strong>: el bot filtra los eventos por número e ignora los de otros negocios; restauración de UTF-8.</span></li>
       </ul>
     </article>
 
@@ -229,14 +229,14 @@
       <p class="text-gray-600 mb-4">Nace <strong>Softify Bot</strong> como chatbot multi-canal para tiendas Shopify, con el soporte técnico de las apps de Softify (e-Boleta y FreshStock FIFO) como primeros casos de uso.</p>
       <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wide mb-2">Añadido</h3>
       <ul class="space-y-2">
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700">Bot <strong>multi-cliente</strong> (multi-tenant) con atención en WhatsApp, Instagram y Messenger.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Integración con el catálogo de Shopify</strong> en tiempo real: responde con productos reales y, si no hay match, lo dice (no inventa).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Recuperación de carritos abandonados</strong> por WhatsApp, con delay inteligente, límite diario y respeto por horarios.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700">Personalización de respuestas por <strong>perfil del cliente</strong> (Klaviyo).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Modo campaña</strong> para Cyber Days y peak seasons.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Onboarding conversacional</strong> (configuración, certificado SII y seguimiento) y bienvenida a nuevas tiendas vía webhook.</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700"><strong>Handoff a equipo humano</strong> con hilo de supervisión por conversación (Slack).</span></li>
-        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1"></i><span class="text-gray-700">Polling de Instagram/Messenger cada 15 min (bandejas General y Requests) y respuesta a interacciones con historias de Instagram.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Bot <strong>multi-cliente</strong> (multi-tenant) con atención en WhatsApp, Instagram y Messenger.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Integración con el catálogo de Shopify</strong> en tiempo real: responde con productos reales y, si no hay match, lo dice (no inventa).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Recuperación de carritos abandonados</strong> por WhatsApp, con delay inteligente, límite diario y respeto por horarios.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Personalización de respuestas por <strong>perfil del cliente</strong> (Klaviyo).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Modo campaña</strong> para Cyber Days y peak seasons.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Onboarding conversacional</strong> (configuración, certificado SII y seguimiento) y bienvenida a nuevas tiendas vía webhook.</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700"><strong>Handoff a equipo humano</strong> con hilo de supervisión por conversación (Slack).</span></li>
+        <li class="flex items-start gap-2"><i class="fas fa-plus-circle text-green-500 mt-1" aria-hidden="true"></i><span class="text-gray-700">Polling de Instagram/Messenger cada 15 min (bandejas General y Requests) y respuesta a interacciones con historias de Instagram.</span></li>
       </ul>
     </article>
 
@@ -276,13 +276,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -302,7 +302,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';

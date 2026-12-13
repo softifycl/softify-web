@@ -33,10 +33,10 @@
   <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
-        <i class="fas fa-receipt"></i>
+        <i class="fas fa-receipt" aria-hidden="true"></i>
         <span>e-Boleta Chile</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="index.html" class="hover:text-blue-200 transition-colors">Inicio</a>
         <a href="documentacion.html" class="hover:text-blue-200 transition-colors">Documentación</a>
         <a href="changelog.html" class="text-white border-b-2 border-white pb-0.5">Changelog</a>
@@ -44,7 +44,7 @@
         <a href="https://apps.shopify.com/e-boleta" class="px-4 py-2 bg-white text-blue-600 rounded-md hover:bg-gray-100 transition-all font-medium">Instalar app</a>
       </nav>
         <!-- Hamburger button -->
-        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
           <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -501,7 +501,7 @@
         <a href="politicas-privacidad.html" class="hover:text-white transition-colors">Privacidad</a>
       </div>
     </div>
-    <div class="text-center text-sm text-gray-500 mt-4">&copy; 2025 Softify. Todos los derechos reservados.</div>
+    <div class="text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
   </footer>
 
   <script>
@@ -530,13 +530,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -557,7 +557,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';

@@ -33,10 +33,10 @@
   <header class="bg-gradient-to-r from-green-700 to-green-500 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="../index.html" class="text-2xl font-bold flex items-center gap-2">
-        <i class="fas fa-boxes-stacked"></i>
+        <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
         <span>FreshStock FIFO</span>
       </a>
-      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+      <nav id="main-nav" aria-label="Principal" class="md:flex gap-6 items-center text-sm font-medium">
         <a href="../index.html" class="hover:text-green-200 transition-colors">Inicio</a>
         <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Documentación</a>
         <a href="../changelog.html" class="hover:text-green-200 transition-colors">Changelog</a>
@@ -44,7 +44,7 @@
         <a href="https://apps.shopify.com/freshstock-fifo" class="px-4 py-2 bg-white text-green-600 rounded-md hover:bg-gray-100 transition-all font-medium">Instalar app</a>
       </nav>
         <!-- Hamburger button -->
-        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
           <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
           <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
@@ -91,7 +91,7 @@
       <!-- Tabla de Contenidos -->
       <nav class="bg-green-50 rounded-lg p-6 mb-10 border-l-4 border-green-500">
         <h2 class="text-xl font-bold text-green-700 mb-4">
-          <i class="fas fa-list mr-2"></i>
+          <i class="fas fa-list mr-2" aria-hidden="true"></i>
           Contenidos
         </h2>
         <ul class="space-y-2">
@@ -114,7 +114,7 @@
       <!-- Instalación -->
       <section id="instalacion" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-download text-green-500"></i> Instalación
+          <i class="fas fa-download text-green-500" aria-hidden="true"></i> Instalación
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>1. Ve a la <strong>Shopify App Store</strong> y busca <strong>FreshStock FIFO</strong>.</p>
@@ -127,7 +127,7 @@
       <!-- Configuración inicial -->
       <section id="configuracion-inicial" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-sliders text-green-500"></i> Configuración inicial
+          <i class="fas fa-sliders text-green-500" aria-hidden="true"></i> Configuración inicial
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>Al abrir la app por primera vez, configura:</p>
@@ -142,7 +142,7 @@
       <!-- Dashboard -->
       <section id="dashboard" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-chart-pie text-green-500"></i> Dashboard de métricas
+          <i class="fas fa-chart-pie text-green-500" aria-hidden="true"></i> Dashboard de métricas
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>El dashboard es la pantalla principal de la app. Muestra en tiempo real:</p>
@@ -158,7 +158,7 @@
       <!-- Discrepancias de stock -->
       <section id="discrepancias" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-scale-balanced text-green-500"></i> Discrepancias de stock
+          <i class="fas fa-scale-balanced text-green-500" aria-hidden="true"></i> Discrepancias de stock
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>La sección de <strong>Discrepancias</strong> compara el stock reportado por Shopify con el stock registrado en FreshStock FIFO, detectando diferencias por producto y sucursal. Es la herramienta principal para identificar y corregir inconsistencias de inventario.</p>
@@ -207,7 +207,7 @@
       <!-- Inventario FIFO -->
       <section id="inventario-fifo" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-layer-group text-green-500"></i> Control de inventario FIFO
+          <i class="fas fa-layer-group text-green-500" aria-hidden="true"></i> Control de inventario FIFO
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>El módulo de inventario permite gestionar tu stock por <strong>lotes</strong>, cada uno con fecha de ingreso y fecha de vencimiento.</p>
@@ -225,7 +225,7 @@
       <!-- Transferencias entre sucursales -->
       <section id="transferencias" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-truck-fast text-green-500"></i> Transferencias entre sucursales
+          <i class="fas fa-truck-fast text-green-500" aria-hidden="true"></i> Transferencias entre sucursales
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>FreshStock FIFO permite crear transferencias de inventario entre sucursales con trazabilidad completa por lote, integradas directamente con la API de Shopify.</p>
@@ -265,7 +265,7 @@
       <!-- Ajuste de inventario -->
       <section id="ajuste-stock" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-sliders-h text-green-500"></i> Ajuste de inventario
+          <i class="fas fa-sliders-h text-green-500" aria-hidden="true"></i> Ajuste de inventario
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>El módulo de ajuste de stock permite corregir manualmente las cantidades de un lote, registrando cada cambio con motivo y trazabilidad completa.</p>
@@ -305,7 +305,7 @@
       <!-- Trazabilidad -->
       <section id="trazabilidad" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-magnifying-glass-chart text-green-500"></i> Trazabilidad
+          <i class="fas fa-magnifying-glass-chart text-green-500" aria-hidden="true"></i> Trazabilidad
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>Cada lote tiene una <strong>bitácora cronológica</strong> que registra todos los eventos de su ciclo de vida. Esto permite trazabilidad completa desde el ingreso hasta la venta o vencimiento.</p>
@@ -335,7 +335,7 @@
       <!-- Alertas -->
       <section id="alertas" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-bell text-green-500"></i> Alertas de vencimiento
+          <i class="fas fa-bell text-green-500" aria-hidden="true"></i> Alertas de vencimiento
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>La app genera alertas automáticas cuando algún lote está próximo a vencer, según los días de anticipación configurados.</p>
@@ -352,7 +352,7 @@
       <!-- Ofertas automáticas -->
       <section id="ofertas" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-tags text-green-500"></i> Ofertas automáticas
+          <i class="fas fa-tags text-green-500" aria-hidden="true"></i> Ofertas automáticas
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>FreshStock FIFO puede crear descuentos automáticos en Shopify para los productos próximos a vencer, ayudándote a recuperar el valor del inventario.</p>
@@ -370,7 +370,7 @@
       <!-- Reportes -->
       <section id="reportes" class="mb-12 scroll-mt-8">
         <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <i class="fas fa-chart-line text-green-500"></i> Reportes y análisis
+          <i class="fas fa-chart-line text-green-500" aria-hidden="true"></i> Reportes y análisis
         </h2>
         <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
           <p>La sección de reportes muestra estadísticas históricas de tu inventario:</p>
@@ -421,7 +421,7 @@
         <a href="../politicas-privacidad.html" class="hover:text-white transition-colors">Privacidad</a>
       </div>
     </div>
-    <div class="text-center text-sm text-gray-500 mt-4">&copy; 2025 Softify. Todos los derechos reservados.</div>
+    <div class="text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
   </footer>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -434,13 +434,13 @@
       btn.addEventListener('click', function() {
         var isOpen = nav.classList.contains('mobile-open');
         if (isOpen) {
-          nav.classList.remove('mobile-open');
+          nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
           nav.style.display = 'none';
           bar1.style.transform = '';
           bar2.style.opacity = '1';
           bar3.style.transform = '';
         } else {
-          nav.classList.add('mobile-open');
+          nav.classList.add('mobile-open'); btn.setAttribute('aria-expanded','true'); btn.setAttribute('aria-label','Cerrar menú');
           nav.style.display = 'flex';
           nav.style.flexDirection = 'column';
           nav.style.position = 'absolute';
@@ -461,7 +461,7 @@
       nav.querySelectorAll('a').forEach(function(link) {
         link.addEventListener('click', function() {
           if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
+            nav.classList.remove('mobile-open'); btn.setAttribute('aria-expanded','false'); btn.setAttribute('aria-label','Abrir menú');
             nav.style.display = 'none';
             bar1.style.transform = '';
             bar2.style.opacity = '1';
