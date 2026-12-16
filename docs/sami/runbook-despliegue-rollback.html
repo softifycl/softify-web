@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Despliegue y rollback | Documentación SAMI | Softify</title>
+  <meta name="description" content="Runbook de despliegue y rollback de analítica, reporte QR y feedback post-compra de SAMI.">
+  <meta name="robots" content="index,follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:1024px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>SAMI</span>
+        <span class="text-sm font-normal text-blue-100 hidden sm:inline">Documentación</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-blue-200 transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-blue-200 transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="px-4 py-2 bg-white text-blue-600 rounded-md hover:bg-gray-100 transition-all font-medium">Softify</a>
+      </nav>
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menú">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10 flex-grow max-w-5xl">
+<section class="text-center mb-8">
+  <h1 class="text-3xl sm:text-4xl font-bold text-blue-600 mb-3"><i class="fas fa-rocket mr-2"></i>Despliegue y rollback</h1>
+  <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">Orden de migraciones, variables y verificación para publicar analítica, reporte QR y feedback post-compra (integración PRs #14, #15 y #16).</p>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-list-ol text-blue-500 mr-3"></i>Orden de despliegue</h2>
+  <ol class="list-decimal pl-6 text-gray-700 space-y-3 text-sm">
+    <li><strong>Migración 0010</strong> <code>migrations/0010_analytics.sql</code> con la conexión administrativa. Es idempotente y otorga a <code>sami_api_runtime</code> sólo lo necesario. El código desplegado tolera que falte: no registra eventos y el retiro no falla.</li>
+    <li><strong>Migración 0011</strong> <code>migrations/0011_product_feedback.sql</code>, después de la 0010. Si <code>metabase_ro</code> ya existe, la migración le da acceso a la vista nueva.</li>
+    <li><strong>Rol de tableros</strong> <code>migrations/manual/analytics_readonly_role.sql</code> y contraseña con <code>ALTER ROLE metabase_ro PASSWORD '…';</code>.</li>
+    <li><strong>Desplegar <code>sami-api</code></strong> (el merge a main despliega solo).</li>
+    <li><strong>Desplegar el servidor de voz y sus archivos estáticos</strong> después del API. El backend anterior sigue siendo compatible: el frontend omite el QR cuando falta el campo.</li>
+    <li><strong>Sync de órdenes</strong> como cron diario en Railway: <code>python api/analytics_orders_sync.py --days 90</code>.</li>
+    <li><strong>Conectar Metabase</strong> con <code>metabase_ro</code> y el esquema <code>analytics</code>.</li>
+  </ol>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-sliders text-blue-500 mr-3"></i>Variables y flags</h2>
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <thead><tr class="bg-gray-100 text-left"><th class="p-3 border">Variable</th><th class="p-3 border">Uso</th></tr></thead>
+    <tbody>
+      <tr><td class="p-3 border"><code>REPORT_SIGNING_SECRET</code></td><td class="p-3 border">Firma de <code>recommendations_report_url</code> (dominio <code>recommendations-v1:</code>).</td></tr>
+      <tr><td class="p-3 border"><code>SAMI_STORE_PUBLIC_URL</code></td><td class="p-3 border">Origen https para los enlaces «Ver en tienda» (por defecto <code>https://yeppo.cl</code>).</td></tr>
+      <tr><td class="p-3 border"><code>SAMI_PUBLIC_REPORT_BASE_URL</code></td><td class="p-3 border">Base absoluta del enlace público del reporte (por defecto el dominio Railway del API).</td></tr>
+      <tr><td class="p-3 border"><code>ETL_CRM_V2_ENABLED</code></td><td class="p-3 border">Ingesta del CRM v2 y fotos: apagado por defecto; no es parte de este despliegue.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-check-double text-blue-500 mr-3"></i>Verificación después de desplegar</h2>
+  <ul class="list-disc pl-6 text-gray-700 text-sm space-y-2">
+    <li>Sesión nueva con autorización de reporte y recomendaciones: el QR abre la página con hasta 6 productos (nombre, razón, precio, imagen, «Ver en tienda»).</li>
+    <li>Escanear el QR desde un teléfono y comprobar que los eventos quedan en <code>analytics_events</code>.</li>
+    <li>Rechazo de firmas cruzadas: la firma del reporte completo no sirve en <code>/api/report/{session_id}/recommendations</code>.</li>
+    <li>Retiro del consentimiento: invalida inmediatamente las futuras aperturas.</li>
+    <li>Un reintento de sesión no cambia productos ni vencimiento (snapshot y vencimiento originales).</li>
+    <li>Conservar enlaces y secretos fuera de logs de pruebas.</li>
+  </ul>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-rotate-left text-blue-500 mr-3"></i>Rollback</h2>
+  <ul class="list-disc pl-6 text-gray-700 text-sm space-y-2">
+    <li>Las migraciones 0010 y 0011 son aditivas e idempotentes: no borran ni modifican datos existentes, así que no requieren deshacerse para volver al código anterior.</li>
+    <li>Revertir primero <strong>el servidor de voz y sus archivos estáticos</strong> (el frontend anterior omite el QR cuando el campo falta) y después <strong><code>sami-api</code></strong>.</li>
+    <li>Si se había activado el sync de órdenes, desactivar el cron antes de revertir.</li>
+    <li>El código tolera que las migraciones falten: no registra eventos y el retiro no falla.</li>
+  </ul>
+</section>
+</main>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-lg font-bold">SAMI</h3>
+        <p class="text-sm text-gray-400">Asistente de voz para tiendas · Softify</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-white transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-white transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="hover:text-white transition-colors">Softify</a>
+      </div>
+    </div>
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#1d4ed8';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
