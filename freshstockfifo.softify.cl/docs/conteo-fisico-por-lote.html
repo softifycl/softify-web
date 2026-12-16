@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conteo físico por lote: cómo ingresar lo que contaste — FreshStock FIFO</title>
+  <meta name="description" content="Guía paso a paso para hacer un conteo físico por lote en FreshStock FIFO: escribes la cantidad real de cada lote, la app calcula la varianza, reemplaza el stock y sincroniza Shopify.">
+  <link rel="canonical" href="https://freshstockfifo.softify.cl/docs/conteo-fisico-por-lote.html">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conteo físico por lote — FreshStock FIFO">
+  <meta property="og:description" content="Aprende a ingresar lo que contaste en cada lote de un SKU y deja que FreshStock calcule la diferencia y actualice Shopify.">
+  <meta property="og:url" content="https://freshstockfifo.softify.cl/docs/conteo-fisico-por-lote.html">
+  <meta property="og:site_name" content="Softify">
+  <meta property="og:locale" content="es_CL">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:768px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="bg-gradient-to-r from-green-700 to-green-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="../index.html" class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-boxes-stacked"></i>
+        <span>FreshStock FIFO</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="../index.html" class="hover:text-green-200 transition-colors">Inicio</a>
+        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Documentación</a>
+        <a href="../changelog.html" class="hover:text-green-200 transition-colors">Changelog</a>
+        <a href="../roadmap.html" class="hover:text-green-200 transition-colors">Roadmap</a>
+        <a href="https://apps.shopify.com/freshstock-fifo" class="px-4 py-2 bg-white text-green-600 rounded-md hover:bg-gray-100 transition-all font-medium">Instalar app</a>
+      </nav>
+        <!-- Hamburger button -->
+        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+          <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+          <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+          <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        </button>
+    </div>
+  </header>
+
+  <div class="container mx-auto px-4 py-12 flex-grow flex gap-10">
+
+    <!-- Sidebar -->
+    <aside class="hidden md:block w-64 flex-shrink-0">
+      <div class="sticky top-8">
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">En este artículo</h3>
+        <ul class="space-y-1 mb-6">
+          <li><a href="#que-es" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Qué es un conteo</a></li>
+          <li><a href="#diferencia" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Ajustar stock vs. Nuevo conteo</a></li>
+          <li><a href="#requisitos" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Antes de empezar</a></li>
+          <li><a href="#pasos" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Los 8 pasos</a></li>
+          <li><a href="#tabla" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Tabla de ejemplo</a></li>
+          <li><a href="#casos" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Casos especiales</a></li>
+          <li><a href="#faq" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Preguntas frecuentes</a></li>
+          <li><a href="#verificacion" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Verificación final</a></li>
+          <li><a href="#resumen" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Resumen imprimible</a></li>
+        </ul>
+        <h3 class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Documentación</h3>
+        <ul class="space-y-1">
+          <li><a href="index.html" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Guía general</a></li>
+          <li><a href="index.html#inventario-fifo" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Control de inventario FIFO</a></li>
+          <li><a href="index.html#ajuste-stock" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Ajuste de inventario</a></li>
+          <li><a href="index.html#discrepancias" class="block px-3 py-1.5 text-sm text-gray-700 hover:text-green-600 hover:bg-green-50 rounded-md transition-colors">Discrepancias de stock</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Contenido principal -->
+    <main class="flex-grow max-w-3xl min-w-0">
+
+      <nav class="text-xs text-gray-400 mb-4" aria-label="Ruta de navegación">
+        <a href="index.html" class="hover:text-green-600">Documentación</a>
+        <span class="mx-1">/</span>
+        <span class="text-gray-600">Conteo físico por lote</span>
+      </nav>
+
+      <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 text-xs font-semibold px-3 py-1 rounded-full mb-4">
+        <i class="fas fa-clipboard-check"></i> Guía paso a paso
+      </div>
+
+      <h1 class="text-3xl font-bold text-gray-900 mb-3">Cómo ingresar lo que contaste en cada lote de un SKU</h1>
+      <p class="text-gray-600 leading-relaxed mb-2">
+        Con un conteo físico escribes la cantidad real de cada lote y FreshStock reemplaza el stock,
+        calcula la diferencia y actualiza Shopify. No tienes que restar ni sumar nada a mano.
+      </p>
+      <p class="text-xs text-gray-400 mb-10">Versión octubre 2026 · Los datos de la guía son de ejemplo</p>
+
+      <!-- Qué es -->
+      <section id="que-es" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-circle-info text-green-500"></i> Qué es un conteo físico
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
+          <p>Un conteo toma una <strong>“foto” del stock de cada lote</strong> en una bodega en el momento en que lo creas. Después escribes la cantidad que encontraste físicamente y, al aplicar, FreshStock reemplaza el stock de cada lote por lo contado y sincroniza el total con Shopify.</p>
+          <p>La pantalla del conteo usa tres nombres que conviene tener claros:</p>
+          <ul class="list-disc list-inside space-y-1 ml-2">
+            <li><strong>Físico esperado:</strong> lo que el sistema cree que hay en ese lote.</li>
+            <li><strong>Real contado:</strong> lo que tú escribes después de contar.</li>
+            <li><strong>Varianza física:</strong> la diferencia entre ambos, la calcula FreshStock.</li>
+          </ul>
+          <p class="text-blue-700 bg-blue-50 px-3 py-2 rounded-lg text-xs"><strong>Tip:</strong> la “foto” se toma al crear el conteo. Si hay ventas o transferencias en el intermedio, el lote puede quedar en conflicto; por eso conviene contar y aplicar el mismo día.</p>
+        </div>
+      </section>
+
+      <!-- Diferencia -->
+      <section id="diferencia" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-code-compare text-green-500"></i> “Ajustar stock” no es lo mismo que “Nuevo conteo”
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-5 text-sm text-gray-700">
+            <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Inventario → Reajustar stock</p>
+            <p class="font-semibold text-gray-900 mb-1">Ajuste por diferencia</p>
+            <p>Sumas o restas unidades a un lote. Sirve para correcciones puntuales: merma, rotura, un error de digitación.</p>
+            <p class="mt-3 text-xs bg-gray-50 rounded-lg px-3 py-2">Para el Lote A tendrías que calcular y escribir <strong>−5</strong>.</p>
+          </div>
+          <div class="bg-white rounded-xl border border-green-200 shadow-sm p-5 text-sm text-gray-700 ring-1 ring-green-100">
+            <p class="text-xs uppercase tracking-wider text-green-600 font-semibold mb-2">Conteos → Nuevo conteo</p>
+            <p class="font-semibold text-gray-900 mb-1">Inventario físico (reemplazo)</p>
+            <p>Escribes la cantidad final de cada lote del SKU y se aplica todo junto, con historial y trazabilidad.</p>
+            <p class="mt-3 text-xs bg-green-50 rounded-lg px-3 py-2">Para el Lote A escribes <strong>25</strong>. FreshStock calcula el −5.</p>
+          </div>
+        </div>
+        <p class="mt-4 text-yellow-700 bg-yellow-50 px-3 py-2 rounded-lg text-xs"><strong>Regla simple:</strong> si vas a contar toda la bodega o un SKU completo, usa <em>Conteos</em>. Si solo necesitas corregir un lote, usa <em>Reajustar stock</em>.</p>
+      </section>
+
+      <!-- Requisitos -->
+      <section id="requisitos" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-list-check text-green-500"></i> Antes de empezar
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-3 text-sm text-gray-700 leading-relaxed">
+          <ul class="space-y-3">
+            <li class="flex gap-3"><i class="fas fa-key text-green-500 mt-0.5"></i><span><strong>Permiso de escritura (WRITE) en la bodega.</strong> También sirven administradores y propietarios. Quien no tiene escritura puede ver los conteos, pero no modificarlos.</span></li>
+            <li class="flex gap-3"><i class="fab fa-shopify text-green-500 mt-0.5"></i><span><strong>La bodega debe estar vinculada a una ubicación de Shopify.</strong> La propia pantalla te avisa si falta esa vinculación.</span></li>
+            <li class="flex gap-3"><i class="fas fa-lock text-green-500 mt-0.5"></i><span><strong>Un solo conteo abierto por bodega.</strong> Si hay otro en curso, termínalo o cancélalo antes de crear el nuevo.</span></li>
+            <li class="flex gap-3"><i class="fas fa-boxes-packing text-green-500 mt-0.5"></i><span><strong>Cuenta todas las unidades físicas del lote</strong>, incluidas las apartadas para pedidos que aún no se despachan (ver <a href="#reservas" class="text-green-600 hover:underline">unidades reservadas</a>).</span></li>
+            <li class="flex gap-3"><i class="fas fa-barcode text-green-500 mt-0.5"></i><span><strong>Identifica cada lote</strong> por su código interno (FS-…) o por el lote del proveedor que aparece en la etiqueta.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Pasos -->
+      <section id="pasos" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-shoe-prints text-green-500"></i> El proceso completo en 8 pasos
+        </h2>
+
+        <div class="space-y-4">
+
+          <!-- Paso 1 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">1</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Revisa el SKU en Inventario <span class="font-normal text-xs text-gray-400">(opcional)</span></h3>
+                <p>En <em>Inventario</em> busca el producto y despliega su tarjeta para ver sus lotes. Te sirve para saber cuántos lotes tiene el SKU y qué stock registra cada uno antes de contar.</p>
+                <p class="mt-2">En el ejemplo, <strong>CRM-HID-50</strong> tiene 3 lotes en Bodega Central: 30 (Lote A), 40 (Lote B) y 30 (Lote C). Total disponible: 100.</p>
+                <p class="mt-3 text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-lg"><strong>Ojo con “Disp”:</strong> disponible = stock físico − unidades reservadas. Si no hay reservas coinciden; en el conteo verás ambas columnas por separado.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 2 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">2</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Abre Conteos y crea un conteo nuevo</h3>
+                <p>En el menú lateral de FreshStock entra a <strong>Conteos</strong> y presiona <strong>Nuevo conteo</strong>.</p>
+                <p class="mt-2">En esa pantalla también ves los conteos anteriores con su bodega, responsable, estado (<em>Borrador</em>, <em>En progreso</em>, <em>Aplicado</em> o <em>Cancelado</em>) y avance.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 3 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">3</span>
+              <div class="min-w-0 w-full">
+                <h3 class="font-bold text-gray-900 mb-1">Configura el conteo para tu SKU</h3>
+                <p class="mb-3">Para contar solo los lotes de un SKU en una bodega, completa el formulario así:</p>
+                <div class="overflow-x-auto -mx-1">
+                  <table class="w-full text-xs border-collapse">
+                    <thead><tr class="bg-gray-50">
+                      <th class="text-left px-3 py-2 border-b font-semibold w-8">#</th>
+                      <th class="text-left px-3 py-2 border-b font-semibold">Campo</th>
+                      <th class="text-left px-3 py-2 border-b font-semibold">Qué elegir</th>
+                    </tr></thead>
+                    <tbody class="divide-y divide-gray-100">
+                      <tr><td class="px-3 py-2 text-gray-400">1</td><td class="px-3 py-2 font-medium">Nombre</td><td class="px-3 py-2">Uno que reconozcas, por ejemplo “Conteo CRM-HID-50 · Bodega Central”.</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">2</td><td class="px-3 py-2 font-medium">Tipo de conteo</td><td class="px-3 py-2"><strong>Manual</strong> para escribir cantidades. <strong>Código de barras</strong> si usarás cámara o lector, o si podrías encontrar un lote no registrado (también permite escribir cantidades).</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">3</td><td class="px-3 py-2 font-medium">Alcance</td><td class="px-3 py-2"><strong>Parcial</strong>: solo lo que coincida con el filtro. <strong>Completo</strong> = toda la bodega.</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">4</td><td class="px-3 py-2 font-medium">Bodega</td><td class="px-3 py-2">Donde cuentas. Solo aparecen las bodegas que puedes modificar.</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">5</td><td class="px-3 py-2 font-medium">Responsable</td><td class="px-3 py-2">La persona a cargo del conteo.</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">6</td><td class="px-3 py-2 font-medium">Producto o SKU</td><td class="px-3 py-2">El SKU completo, por ejemplo <code class="bg-gray-100 px-1 rounded">CRM-HID-50</code>.</td></tr>
+                      <tr><td class="px-3 py-2 text-gray-400">7</td><td class="px-3 py-2 font-medium">Crear conteo</td><td class="px-3 py-2">Guarda el conteo. Queda como <em>Borrador</em> hasta que registres la primera cantidad.</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mt-3 text-xs bg-yellow-50 text-yellow-800 px-3 py-2 rounded-lg"><strong>Escribe el SKU completo.</strong> El filtro busca el texto dentro del nombre o del SKU: si escribes solo “CRM-HID” entrarían también “CRM-HID-50” y “CRM-HID-100”. Si aparece un producto que no querías contar, presiona <em>Correcto</em> en sus lotes (no cambia su stock) o cancela y crea el conteo de nuevo con el SKU exacto.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 4 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">4</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Abre los lotes del SKU</h3>
+                <p>Al crear el conteo se abre su pantalla de detalle. Ahí confirmas que el estado sea <em>Borrador</em>, que el <strong>alcance aplicado</strong> corresponda al SKU que elegiste y presionas <strong>Ver lotes</strong>.</p>
+                <p class="mt-2">Cada fila es un lote (código interno y lote de proveedor). La columna <strong>Físico esperado</strong> es el stock que FreshStock tiene hoy en ese lote: 30, 40 y 30.</p>
+                <p class="mt-3 text-xs text-gray-500"><i class="fas fa-mobile-screen-button mr-1"></i> En computador la tabla se desplaza hacia los lados; en celular cada lote aparece como una tarjeta con los mismos datos y botones.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 5 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">5</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Escribe lo contado en cada lote</h3>
+                <p>Desplaza la tabla hacia la derecha hasta <strong>Acciones de conteo</strong>. Para cada lote:</p>
+                <ol class="list-decimal list-inside space-y-1 ml-2 mt-2">
+                  <li>Escribe la cantidad que contaste (en el ejemplo, <strong>25</strong> para el Lote A).</li>
+                  <li>Presiona <strong>Ajustar</strong>. El lote queda con ese número como conteo real.</li>
+                  <li><strong>Correcto</strong>: el lote está igual que en el sistema (copia el físico esperado).</li>
+                  <li><strong>Poner en cero</strong>: no encontraste ninguna unidad de ese lote.</li>
+                </ol>
+                <p class="mt-2">Repite con los otros lotes: <strong>20</strong> en el Lote B y <strong>45</strong> en el Lote C.</p>
+                <p class="mt-3 text-xs bg-red-50 text-red-700 px-3 py-2 rounded-lg"><strong>“Ajustar” reemplaza, no suma.</strong> Si escribes 25 y presionas Ajustar, el conteo de ese lote queda en 25 sin importar lo que hubiera antes. Si te equivocas, escribe el número correcto y presiona Ajustar otra vez; los botones −1 y +1 sirven para contar de a una unidad.</p>
+                <p class="mt-2 text-xs bg-blue-50 text-blue-700 px-3 py-2 rounded-lg"><strong>Con cámara o lector:</strong> si creaste el conteo como Código de barras, el botón <em>Abrir scanner</em> permite leer el código con la cámara del celular o con un lector USB/Bluetooth. Si el código corresponde a varios lotes, FreshStock te pide elegir el lote.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 6 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">6</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Revisa las diferencias</h3>
+                <p>Con los tres lotes ajustados, la tabla muestra lo contado y la diferencia contra el sistema. No necesitas calcular nada: el resumen del SKU indica <strong>Físico esperado 100 · Real 90</strong>.</p>
+                <ul class="list-disc list-inside space-y-1 ml-2 mt-2">
+                  <li><strong>Real contado:</strong> lo que escribiste (25, 20 y 45).</li>
+                  <li><strong>Varianza física:</strong> la diferencia calculada por FreshStock (−5, −20 y +15).</li>
+                  <li><strong>Estado:</strong> “Contado” en cada lote. Mientras quede algún lote “Sin contar”, el conteo no se puede aplicar.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 7 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">7</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Pasa a revisión y aplica</h3>
+                <p>Vuelve arriba en la pantalla del conteo. Con todos los lotes contados el progreso llega al 100 % (3 de 3 lotes) y el estado ya dice <em>En progreso</em>. Presiona <strong>Pasar a revisión</strong>.</p>
+                <p class="mt-2">En la pestaña <em>Revisión</em> ves solo los lotes con diferencia, para un último control. Después presiona <strong>Aplicar conteo</strong>.</p>
+                <p class="mt-2">Se abre una confirmación con el resumen. Revísala y presiona <strong>Aplicar y sincronizar</strong>:</p>
+                <div class="overflow-x-auto -mx-1 mt-3">
+                  <table class="w-full text-xs border-collapse">
+                    <thead><tr class="bg-gray-50">
+                      <th class="text-left px-3 py-2 border-b font-semibold">Dato del resumen</th>
+                      <th class="text-left px-3 py-2 border-b font-semibold w-16">Valor</th>
+                      <th class="text-left px-3 py-2 border-b font-semibold">Qué significa</th>
+                    </tr></thead>
+                    <tbody class="divide-y divide-gray-100">
+                      <tr><td class="px-3 py-2 font-medium">Físico esperado</td><td class="px-3 py-2 tabular-nums">100</td><td class="px-3 py-2">Stock del SKU en el sistema antes del conteo (30 + 40 + 30).</td></tr>
+                      <tr><td class="px-3 py-2 font-medium">Real contado</td><td class="px-3 py-2 tabular-nums">90</td><td class="px-3 py-2">Lo que contaste (25 + 20 + 45). Es el stock con el que queda el SKU.</td></tr>
+                      <tr><td class="px-3 py-2 font-medium">Aumentos</td><td class="px-3 py-2 tabular-nums text-green-700">+15</td><td class="px-3 py-2">Unidades de más encontradas (Lote C).</td></tr>
+                      <tr><td class="px-3 py-2 font-medium">Reducciones</td><td class="px-3 py-2 tabular-nums text-red-700">−25</td><td class="px-3 py-2">Unidades de menos encontradas (Lote A −5, Lote B −20).</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="mt-3 text-xs bg-red-50 text-red-700 px-3 py-2 rounded-lg"><strong>Esta acción no se puede deshacer.</strong> Al aplicar, FreshStock reemplaza el stock de cada lote por lo contado y actualiza Shopify. Si después detectas un error, haz un nuevo conteo de ese SKU con las cantidades correctas.</p>
+                <p class="mt-2 text-xs bg-gray-50 text-gray-700 px-3 py-2 rounded-lg"><strong>En revisión todavía puedes corregir:</strong> escribe el número y presiona Ajustar. Nada se aplica al inventario hasta este paso.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Paso 8 -->
+          <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+            <div class="flex items-start gap-4">
+              <span class="flex-shrink-0 w-9 h-9 rounded-full bg-green-100 text-green-700 font-bold flex items-center justify-center">8</span>
+              <div class="min-w-0">
+                <h3 class="font-bold text-gray-900 mb-1">Verifica el resultado</h3>
+                <p>El conteo muestra “Conteo finalizado”, el estado <em>Aplicado</em> y la persona y hora en “Aplicado por”. En la pestaña <em>Historial</em> queda cada paso: quién creó el conteo, cada cantidad registrada por lote, la revisión y la aplicación.</p>
+                <p class="mt-2">Con <strong>Exportar CSV</strong> descargas el detalle: SKU, stock esperado, stock real, diferencia y costo del ajuste.</p>
+                <p class="mt-2">Finalmente vuelve a <em>Inventario</em> y despliega el SKU: cada lote muestra la cantidad contada (25, 20 y 45) y el total del SKU queda en 90. Cada lote conserva su código, vencimiento y trazabilidad FIFO.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Tabla de ejemplo -->
+      <section id="tabla" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-table-list text-green-500"></i> Tabla de ejemplo
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+          <p class="mb-4">SKU <strong>CRM-HID-50</strong> en Bodega Central. Esto es lo que contó el encargado y lo que queda después de aplicar:</p>
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead><tr class="bg-gray-50">
+                <th class="text-left px-3 py-2 border-b font-semibold">Lote</th>
+                <th class="text-right px-3 py-2 border-b font-semibold">Físico esperado</th>
+                <th class="text-right px-3 py-2 border-b font-semibold">Real contado</th>
+                <th class="text-right px-3 py-2 border-b font-semibold">Varianza</th>
+                <th class="text-right px-3 py-2 border-b font-semibold">Queda</th>
+              </tr></thead>
+              <tbody class="divide-y divide-gray-100">
+                <tr><td class="px-3 py-2 font-medium">Lote A</td><td class="px-3 py-2 text-right tabular-nums">30</td><td class="px-3 py-2 text-right tabular-nums">25</td><td class="px-3 py-2 text-right tabular-nums text-red-700">−5</td><td class="px-3 py-2 text-right tabular-nums font-semibold">25</td></tr>
+                <tr><td class="px-3 py-2 font-medium">Lote B</td><td class="px-3 py-2 text-right tabular-nums">40</td><td class="px-3 py-2 text-right tabular-nums">20</td><td class="px-3 py-2 text-right tabular-nums text-red-700">−20</td><td class="px-3 py-2 text-right tabular-nums font-semibold">20</td></tr>
+                <tr><td class="px-3 py-2 font-medium">Lote C</td><td class="px-3 py-2 text-right tabular-nums">30</td><td class="px-3 py-2 text-right tabular-nums">45</td><td class="px-3 py-2 text-right tabular-nums text-green-700">+15</td><td class="px-3 py-2 text-right tabular-nums font-semibold">45</td></tr>
+              </tbody>
+              <tfoot><tr class="bg-gray-50 font-semibold">
+                <td class="px-3 py-2 border-t">Total del SKU</td>
+                <td class="px-3 py-2 border-t text-right tabular-nums">100</td>
+                <td class="px-3 py-2 border-t text-right tabular-nums">90</td>
+                <td class="px-3 py-2 border-t text-right tabular-nums text-red-700">−10</td>
+                <td class="px-3 py-2 border-t text-right tabular-nums">90</td>
+              </tr></tfoot>
+            </table>
+          </div>
+          <p class="mt-4 text-xs text-gray-500">La varianza total es −10: se encontraron 10 unidades menos de las que el sistema registraba, repartidas entre el Lote A y el Lote B, y 15 unidades más en el Lote C.</p>
+        </div>
+      </section>
+
+      <!-- Casos especiales -->
+      <section id="casos" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-triangle-exclamation text-green-500"></i> Casos especiales
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 space-y-4 text-sm text-gray-700 leading-relaxed">
+
+          <div>
+            <p class="font-semibold text-gray-900">Un lote no está en la bodega</p>
+            <p>Presiona <strong>Poner en cero</strong> en ese lote. Queda como <em>Cero confirmado</em> y, al aplicar, su stock pasa a 0. Un lote que no tocaste no es lo mismo que un cero: queda <em>Sin contar</em>.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">Te faltó contar un lote</p>
+            <p>Si queda algún lote <em>Sin contar</em>, FreshStock no deja aplicar: el botón <em>Aplicar y sincronizar</em> queda desactivado y aparece el aviso “Aún hay líneas sin resolver”. Vuelve a la pestaña <em>No contados</em>, cuenta el lote (o confírmalo en cero) y aplica de nuevo.</p>
+          </div>
+
+          <div id="reservas" class="scroll-mt-8">
+            <p class="font-semibold text-gray-900">Unidades reservadas para pedidos</p>
+            <p>Cuenta todo lo que está físicamente en la bodega, incluidas las unidades apartadas para pedidos que aún no se despachan. FreshStock mantiene esas reservas aparte: si cuentas 25 en un lote con 3 unidades reservadas, el lote queda con 25 físicas y 22 disponibles para vender.</p>
+            <p class="mt-1">Si cuentas menos unidades que las reservadas aparece el aviso “Conteos por debajo de reservas”. No bloquea la aplicación, pero conviene revisarlo antes de aplicar.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">El stock cambió mientras contabas</p>
+            <p>Si durante el conteo se despacha un pedido o se mueve una transferencia de ese lote, al pasar a revisión (o al aplicar) el lote queda en <em>Conflicto</em>, con un aviso como “El stock físico cambió de 30 a 28”. Presiona <strong>Rebasar snapshot</strong>: FreshStock actualiza el físico esperado al stock actual y mantiene tu conteo.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">Encontraste un lote que no está registrado</p>
+            <p>Crea el conteo con tipo <em>Código de barras</em>. En <em>Abrir scanner</em> busca el producto y usa <strong>Registrar lote no listado</strong>. Ingresa lote de proveedor, vencimiento, fecha de recepción, costo y cantidad, y presiona <em>Agregar lote encontrado</em>. El lote se crea en el inventario al aplicar el conteo.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">Ya hay otro conteo abierto en la bodega</p>
+            <p>FreshStock permite un solo conteo activo por bodega y muestra “La bodega ya tiene una toma de inventario activa”. Termina o cancela el conteo anterior desde <em>Conteos</em>, o cuenta tu SKU dentro de ese mismo conteo si lo incluye.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">Quieres descartar el conteo</p>
+            <p>Mientras no lo apliques puedes usar <strong>Cancelar sesión</strong>. El conteo queda en el historial como <em>Cancelado</em> y no cambia ninguna cantidad.</p>
+          </div>
+
+          <div>
+            <p class="font-semibold text-gray-900">Quieres contar varios SKU a la vez</p>
+            <p>Usa el mismo flujo con otro filtro: por proveedor o tipo de producto (alcance Parcial), o con alcance Completo para toda la bodega. La pestaña <em>No contados</em> muestra lo que falta. En los lotes que no cambian, presiona <em>Correcto</em>.</p>
+          </div>
+
+          <div class="bg-gray-50 rounded-lg p-4">
+            <p class="font-semibold text-gray-900 mb-1">Qué pasa en Shopify</p>
+            <p>Shopify no maneja lotes. FreshStock suma los lotes contados y deja ese total como stock en existencia de la variante en la ubicación de la bodega. En el ejemplo, la variante queda con 90 en Bodega Central. Mientras se aplica, la bodega queda en pausa unos instantes: los pedidos o transferencias que lleguen en ese momento se procesan automáticamente al terminar.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="faq" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-circle-question text-green-500"></i> Preguntas frecuentes
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm divide-y divide-gray-100 text-sm text-gray-700">
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Tengo que calcular las diferencias de cada lote?</p>
+            <p>No. Escribes la cantidad contada y FreshStock calcula la diferencia (varianza física) y la aplica.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿El número que escribo se suma al stock actual?</p>
+            <p>No. En un conteo, la cantidad que escribes reemplaza el stock del lote. Sumar o restar es lo que hace <em>Reajustar stock</em> en Inventario.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Qué número debo contar si hay pedidos pendientes?</p>
+            <p>Todo lo que está físicamente en la bodega, incluidas las unidades apartadas para pedidos que aún no salen. FreshStock descuenta las reservas por separado.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Qué pasa con Shopify?</p>
+            <p>Shopify recibe el total contado del SKU en esa ubicación como stock en existencia (en el ejemplo, 90). El detalle por lote y vencimiento queda en FreshStock.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Se pierden los lotes o sus vencimientos?</p>
+            <p>No. Cada lote conserva su código, lote de proveedor, vencimiento y costo. Solo cambia la cantidad.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Puedo dejar el conteo a medias y seguir después?</p>
+            <p>Sí. Queda guardado como <em>Borrador</em> o <em>En progreso</em> y puedes retomarlo desde Conteos → <em>Abrir sesión</em>. Aun así se recomienda aplicarlo el mismo día, para evitar conflictos por ventas en el intermedio.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Puedo deshacer un conteo aplicado?</p>
+            <p>No. Si hubo un error, haz un nuevo conteo del SKU con las cantidades correctas. El historial conserva ambos conteos.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Quién puede hacer conteos?</p>
+            <p>Usuarios con permiso de escritura en la bodega, administradores o propietarios. Los demás pueden ver los conteos, pero no modificarlos.</p>
+          </div>
+          <div class="p-5">
+            <p class="font-semibold text-gray-900 mb-1">¿Sigue existiendo “Reajustar stock”?</p>
+            <p>Sí. Úsalo para movimientos puntuales de un lote (merma, rotura, ajuste rápido). Para un inventario físico, usa <em>Conteos</em>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Verificación final -->
+      <section id="verificacion" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-circle-check text-green-500"></i> Verificación final
+        </h2>
+        <div class="bg-green-50 rounded-xl border-l-4 border-green-500 p-6 text-sm text-gray-700 leading-relaxed">
+          <p class="mb-3 font-semibold text-green-800">Antes de cerrar el día, confirma estos cuatro puntos:</p>
+          <ul class="space-y-2">
+            <li class="flex gap-2"><i class="fas fa-check text-green-600 mt-0.5"></i><span>El conteo aparece como <strong>Aplicado</strong>, con la persona y la hora en “Aplicado por”.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-600 mt-0.5"></i><span>En <em>Inventario</em>, cada lote muestra la cantidad contada y el total del SKU coincide con el real contado.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-600 mt-0.5"></i><span>El <em>Historial</em> del conteo tiene todas las líneas registradas y puedes exportar el CSV.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-green-600 mt-0.5"></i><span>En Shopify, la variante quedó con el total contado en la ubicación de la bodega.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Resumen imprimible -->
+      <section id="resumen" class="mb-12 scroll-mt-8">
+        <h2 class="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+          <i class="fas fa-print text-green-500"></i> Resumen en una página
+        </h2>
+        <div class="bg-white rounded-xl border border-gray-100 shadow-sm p-6 text-sm text-gray-700 leading-relaxed">
+          <p class="text-xs text-gray-500 mb-4">Para imprimir y tener a mano en la bodega.</p>
+          <ol class="space-y-2">
+            <li><strong>1.</strong> Conteos → Nuevo conteo (menú lateral de FreshStock).</li>
+            <li><strong>2.</strong> Nombre · Tipo Manual · Alcance Parcial · Bodega · Responsable. Elige Código de barras si usarás cámara o lector.</li>
+            <li><strong>3.</strong> Producto o SKU: escribe el SKU completo → Crear conteo. Revisa “Alcance aplicado” en el detalle.</li>
+            <li><strong>4.</strong> Ver lotes. “Físico esperado” = stock actual en el sistema.</li>
+            <li><strong>5.</strong> En cada lote: escribe lo contado → Ajustar. Correcto = igual que el sistema · Poner en cero = no está.</li>
+            <li><strong>6.</strong> Revisa Real contado y Varianza física. Progreso al 100 %, ningún lote “Sin contar”.</li>
+            <li><strong>7.</strong> Pasar a revisión → Aplicar conteo → Aplicar y sincronizar. No se puede deshacer.</li>
+            <li><strong>8.</strong> Verifica en Inventario: cada lote con la cantidad contada; Shopify con el total.</li>
+          </ol>
+          <div class="mt-5 bg-yellow-50 border border-yellow-100 rounded-lg p-4 text-xs text-yellow-800">
+            <p class="font-semibold mb-1">Recuerda</p>
+            <p>Cuenta todo lo físico, incluidas las unidades reservadas. Ajustar reemplaza: escribe el número final, no la diferencia. Un conteo abierto por bodega; aplícalo apenas termines.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación entre artículos -->
+      <div class="flex flex-col sm:flex-row gap-3 mb-10">
+        <a href="index.html" class="flex-1 bg-white border border-gray-100 rounded-xl p-4 text-sm hover:border-green-300 transition-colors">
+          <span class="text-xs text-gray-400 block mb-1"><i class="fas fa-arrow-left mr-1"></i>Volver</span>
+          <span class="font-semibold text-green-700">Documentación general</span>
+        </a>
+        <a href="index.html#ajuste-stock" class="flex-1 bg-white border border-gray-100 rounded-xl p-4 text-sm hover:border-green-300 transition-colors">
+          <span class="text-xs text-gray-400 block mb-1">Artículo relacionado</span>
+          <span class="font-semibold text-green-700">Reajustar stock de un lote</span>
+        </a>
+      </div>
+
+      <!-- Giscus Q&A -->
+      <div class="mt-10 border-t pt-10">
+        <h2 class="text-xl font-bold text-gray-800 mb-2">¿Tienes dudas?</h2>
+        <p class="text-gray-500 text-sm mb-6">Deja tu pregunta en los comentarios y te respondemos.</p>
+        <script src="https://giscus.app/client.js"
+          data-repo="softifycl/softify-web"
+          data-repo-id="R_kgDORWemDA"
+          data-category="Q&A"
+          data-category-id="DIC_kwDORWemDM4C7Yfk"
+          data-mapping="pathname"
+          data-strict="0"
+          data-reactions-enabled="1"
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="light"
+          data-lang="es"
+          crossorigin="anonymous"
+          async>
+        </script>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-lg font-bold">FreshStock FIFO</h3>
+        <p class="text-sm text-gray-400">Gestión inteligente de inventario para Shopify</p>
+      </div>
+      <div class="flex gap-6 text-sm">
+        <a href="../index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="index.html" class="hover:text-white transition-colors">Documentación</a>
+        <a href="../changelog.html" class="hover:text-white transition-colors">Changelog</a>
+        <a href="../roadmap.html" class="hover:text-white transition-colors">Roadmap</a>
+        <a href="../politicas-privacidad.html" class="hover:text-white transition-colors">Privacidad</a>
+      </div>
+    </div>
+    <div class="text-center text-sm text-gray-500 mt-4">&copy; 2025 Softify. Todos los derechos reservados.</div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#15803d';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      // Cerrar menú al hacer click en un link
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
