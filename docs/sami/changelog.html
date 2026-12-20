@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Changelog — SAMI | Softify</title>
+  <meta name="description" content="Historial de cambios verificados de SAMI: tarjetas de producto, reporte QR con imagen y razón, analítica propia en PostgreSQL y Metabase, feedback post-compra y migraciones 0010/0011.">
+  <meta name="robots" content="index,follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:1024px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>SAMI</span>
+        <span class="text-sm font-normal text-blue-100 hidden sm:inline">Documentación</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="hover:text-blue-200 transition-colors">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-blue-200 transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="text-white border-b-2 border-white pb-0.5">Changelog</a>
+        <a href="https://softify.cl/" class="px-4 py-2 bg-white text-blue-600 rounded-md hover:bg-gray-100 transition-all font-medium">Softify</a>
+      </nav>
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menú">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12 flex-grow max-w-3xl">
+
+    <div class="mb-10">
+      <h1 class="text-3xl font-bold text-gray-900 mb-2">Changelog</h1>
+      <p class="text-gray-500 leading-relaxed">
+        Cambios de SAMI que están integrados y verificados. Cada entrada indica la fecha, el alcance real
+        y el documento o commit donde se puede comprobar.
+      </p>
+      <div class="flex flex-wrap gap-8 mt-6">
+        <div><p class="text-xl font-bold text-gray-900">9</p><p class="text-xs text-gray-400 uppercase tracking-wider">Entradas</p></div>
+        <div><p class="text-xl font-bold text-gray-900">2</p><p class="text-xs text-gray-400 uppercase tracking-wider">Servicios</p></div>
+        <div><p class="text-xl font-bold text-gray-900">Sep–Oct 2026</p><p class="text-xs text-gray-400 uppercase tracking-wider">Período</p></div>
+        <div><p class="text-xl font-bold text-gray-900">11 Nov 2026</p><p class="text-xs text-gray-400 uppercase tracking-wider">Actualización</p></div>
+      </div>
+    </div>
+
+    <!-- Leyenda -->
+    <div class="flex flex-wrap gap-2 mb-8 text-xs font-semibold">
+      <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full">✨ Nueva función</span>
+      <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">🧩 Integración</span>
+      <span class="bg-purple-100 text-purple-700 px-3 py-1 rounded-full">🛠️ Migración</span>
+      <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full">🔒 Privacidad</span>
+      <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">⚠️ Limitación vigente</span>
+    </div>
+
+    <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-4 mb-10">
+      <p class="text-blue-900 text-sm leading-relaxed">
+        <i class="fas fa-circle-info mr-2"></i>
+        <strong>Cómo se fecha:</strong> la fecha de la entrada es la de integración o despliegue verificada.
+        Cuando el desarrollo se hizo antes, se indica aparte. Lo que quedó solo en una rama no se registra aquí.
+      </p>
+    </div>
+
+    <!-- 2026-10-09 -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1009')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Sep–Oct</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">9 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+          </div>
+          <p class="text-gray-700 font-medium">Coach SAMI visible en el kiosko, en modo sombra</p>
+          <p class="text-gray-400 text-sm mt-1">La clienta puede aceptar el acompañamiento por WhatsApp desde la ventana de privacidad; el sistema guarda lo que enviaría y no envía nada.</p>
+        </div>
+        <span id="icon-e1009" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e1009" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Casilla de acompañamiento en la ventana de privacidad</p><p class="text-xs text-gray-500 mt-0.5">Visible desde el 9 de octubre. Al aceptar se crea la suscripción y, si hay medición LUMINI del día, el plan de Ruta Brilla. El envío queda en modo sombra.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Teléfono en tienda</p><p class="text-xs text-gray-500 mt-0.5">Si la clienta acepta y su ficha no tiene teléfono, el kiosko lo pide en pantalla y se guarda con auditoría. Si no aparece en Shopify, se busca por correo primero.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Plantillas de Meta aprobadas</p><p class="text-xs text-gray-500 mt-0.5">Las 9 plantillas del acompañamiento figuran aprobadas y verificadas en vivo. El texto del permiso se publicó como página en yeppo.cl y quedó enlazado desde el kiosko.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Limitación vigente</p><p class="text-xs text-gray-500 mt-0.5">Pasar de sombra a envío real requiere cargar las plantillas, activar el modo live y una prueba con una persona interna. La validación jurídica del texto del permiso sigue pendiente.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> reporte de desarrollo del 09-oct-2026; ESTADO.md del proyecto; verificación de producción del mismo día.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-10-05 integración -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1005i')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-blue-600 text-white text-xs font-bold px-2.5 py-1 rounded-full">Destacado</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">5 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">🧩 Integración</span>
+            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">🛠️ Migración</span>
+          </div>
+          <p class="text-gray-700 font-medium">Integración de PRs con migraciones 0010 y 0011</p>
+          <p class="text-gray-400 text-sm mt-1">Entran a la rama principal el reporte QR, la analítica del kiosko y el feedback post-compra, más las migraciones 0010 y 0011.</p>
+        </div>
+        <span id="icon-e1005i" class="text-gray-400 text-sm mt-1">▲</span>
+      </button>
+      <div id="body-e1005i" class="border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Tres PRs integrados el mismo día</p><p class="text-xs text-gray-500 mt-0.5">Reporte breve del QR (PR #14), analítica del kiosko (PR #15) y feedback post-compra (PR #16). El diseño del reporte del QR se reconcilia después con el rediseño del PR #17.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Orden de las migraciones</p><p class="text-xs text-gray-500 mt-0.5">Primero <code class="bg-gray-100 px-1 rounded">0010_analytics.sql</code> y después <code class="bg-gray-100 px-1 rounded">0011_product_feedback.sql</code>. Ambas son idempotentes y se aplican con conexión administrativa; el código desplegado tolera que falten y en ese caso no registra eventos.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Puesta en marcha manual</p><p class="text-xs text-gray-500 mt-0.5">Después de las migraciones: crear el rol de sólo lectura para tableros, programar el sync diario de órdenes y conectar Metabase. Está detallado en el runbook de analítica.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Limitación vigente</p><p class="text-xs text-gray-500 mt-0.5">Integrar el código no aplica las migraciones ni enciende tableros. La verificación con una sesión nueva firmada, escaneada desde un teléfono, quedó como pendiente de entrega.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> historial de la rama principal del 05-oct-2026 (merges de los PR #14, #15 y #16); CHANGELOG del proyecto del 05-oct-2026; ESTADO.md.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-10-05 feedback -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1005f')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Integrado</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">5 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">🛠️ Migración</span>
+          </div>
+          <p class="text-gray-700 font-medium">Feedback post-compra que afina las recomendaciones</p>
+          <p class="text-gray-400 text-sm mt-1">Opinión de tres valores sobre un producto ya comprado, con motivo de lista cerrada. Sin texto libre.</p>
+        </div>
+        <span id="icon-e1005f" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e1005f" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Tres valores, un motivo</p><p class="text-xs text-gray-500 mt-0.5">Le encantó (1), normal (0) o no le funcionó (-1), más un motivo opcional de lista cerrada: irritó, sin resultado, textura, aroma, precio u otro.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Cómo cambia la recomendación</p><p class="text-xs text-gray-500 mt-0.5">Un producto con -1 no se repone ni se vuelve a recomendar; la categoría se libera para ofrecer alternativas y los empates se resuelven con un promedio bayesiano. Sin opiniones, el resultado es idéntico al anterior.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Reglas de privacidad</p><p class="text-xs text-gray-500 mt-0.5">Sólo en visita personalizada atada a la clienta. Se ignoran las opiniones de visitas con consentimiento retirado y de clientas restringidas.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Migración 0011</p><p class="text-xs text-gray-500 mt-0.5">Crea la tabla de opiniones y la vista agregada de feedback. Se aplica después de la 0010 y, si el rol de tableros ya existe, le da acceso a la vista.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> CHANGELOG del proyecto (desarrollo 04-oct-2026, integrado el 05-oct por PR #16); runbook de analítica; ESTADO.md.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-10-04 analítica -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1004a')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Integrado</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">4 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+            <span class="text-xs font-semibold text-purple-700 bg-purple-50 px-2 py-0.5 rounded">🛠️ Migración</span>
+          </div>
+          <p class="text-gray-700 font-medium">Analítica propia en PostgreSQL, sin Google Analytics</p>
+          <p class="text-gray-400 text-sm mt-1">Eventos del kiosko, órdenes de Shopify y vistas agregadas en la base del proyecto, consultadas con Metabase.</p>
+        </div>
+        <span id="icon-e1004a" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e1004a" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Por qué no Google Analytics</p><p class="text-xs text-gray-500 mt-0.5">El kiosko es un solo dispositivo, la página del QR no carga scripts y los datos se cruzan con órdenes de Shopify por clienta. Por eso la decisión fue medir en la base propia y mirar con Metabase.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Qué se registra</p><p class="text-xs text-gray-500 mt-0.5">Eventos de lista cerrada del kiosko (inicio, identificación, recomendación mostrada, producto abierto, pantalla final, QR abierto, cierre), la apertura del reporte y el clic en «Ver en tienda».</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Qué se puede mirar</p><p class="text-xs text-gray-500 mt-0.5">Embudo diario por sesiones distintas, desempeño por producto y tipo de recomendación, y conversión de recomendado a comprado en 30 días.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Privacidad por diseño</p><p class="text-xs text-gray-500 mt-0.5">El identificador de clienta sólo se guarda en visitas personalizadas atadas al consentimiento; nunca en modo solo voz. Las vistas agregadas no exponen identificadores, y al retirar un consentimiento sus eventos quedan desvinculados.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Rol de tableros de sólo lectura</p><p class="text-xs text-gray-500 mt-0.5">El rol de Metabase sólo puede leer las vistas agregadas: no accede a clientas, huellas faciales, fotos, sesiones ni a la tabla de eventos.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> CHANGELOG del proyecto (04-oct-2026, integrado el 05-oct por PR #15); runbook de analítica; migración 0010.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-10-04 reporte QR -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1004q')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Integrado</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">4 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+          </div>
+          <p class="text-gray-700 font-medium">Reporte QR con imagen, razón y enlace a la tienda</p>
+          <p class="text-gray-400 text-sm mt-1">El reporte breve deja de ser una lista de nombres y precios: cada producto se muestra como tarjeta con foto, motivo y botón a la tienda.</p>
+        </div>
+        <span id="icon-e1004q" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e1004q" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Cada producto, completo</p><p class="text-xs text-gray-500 mt-0.5">Imagen, nombre, la razón de la recomendación, precio y «Ver en tienda». Hasta seis productos desde la sesión guardada.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Enlace construido en el servidor</p><p class="text-xs text-gray-500 mt-0.5">Desde el identificador guardado del producto, con parámetros UTM de origen y sin el identificador de la sesión. Nunca se copia una URL del contenido de la respuesta.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Privacidad intacta</p><p class="text-xs text-gray-500 mt-0.5">Firma separada del reporte completo, mismo vencimiento y revocación. La imagen sólo se acepta desde el CDN de Shopify; la página mantiene su política de seguridad y bloquea scripts, marcos y formularios.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Medición del recorrido</p><p class="text-xs text-gray-500 mt-0.5">La apertura del reporte y el clic en «Ver en tienda» quedan registrados como eventos, con redirección validada para evitar saltos a destinos externos.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Sesiones antiguas</p><p class="text-xs text-gray-500 mt-0.5">Los reportes generados antes del cambio, sin imagen o sin identificador, se siguen viendo con nombre y precio.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> CHANGELOG del proyecto (04-oct-2026, integrado el 05-oct por PR #14); runbook del reporte de recomendaciones.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-10-04 tarjetas -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e1004t')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Integrado</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">4 de octubre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+          </div>
+          <p class="text-gray-700 font-medium">Tarjetas de producto: razón completa y sin scroll</p>
+          <p class="text-gray-400 text-sm mt-1">El motivo de la recomendación se muestra entero; la tarjeta deja de tener scroll propio dentro del carril.</p>
+        </div>
+        <span id="icon-e1004t" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e1004t" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">El porqué, completo</p><p class="text-xs text-gray-500 mt-0.5">Antes la razón se recortaba a 120 caracteres en gris. Ahora se muestra completa, con una etiqueta por tipo de recomendación: reponer, para tu piel o completa tu rutina.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">La tarjeta cabe, el detalle se abre aparte</p><p class="text-xs text-gray-500 mt-0.5">La tarjeta muestra a lo más dos atributos, rating, precio y disponibilidad, sin scroll interno. Reseñas y detalles completos pasan al modal «Ver detalle».</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Carril parejo y dato limpio</p><p class="text-xs text-gray-500 mt-0.5">El bloque dentro de la transcripción usa el tema claro y su carril toma el alto de la tarjeta más alta. Si falta el precio, no se imprime «N/D».</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Dato nuevo en el contrato</p><p class="text-xs text-gray-500 mt-0.5">El recomendador agrega la razón al producto de forma aditiva: la sesión guardada la incluye y el resto del contrato no cambia.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> CHANGELOG del kiosko (04-oct-2026, commit 7745caa, integrado por PR #11 el 05-oct-2026).</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-09-18 facial -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e0918')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Estable</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">18 de septiembre de 2026</span>
+            <span class="text-xs font-semibold text-blue-700 bg-blue-50 px-2 py-0.5 rounded">✨ Nueva función</span>
+          </div>
+          <p class="text-gray-700 font-medium">Mejoras de detección facial desplegadas</p>
+          <p class="text-gray-400 text-sm mt-1">Validación antes de enviar la foto, detector de 640×640 y errores tipados para distinguir una mala captura de una persona no reconocida.</p>
+        </div>
+        <span id="icon-e0918" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e0918" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Validación en el equipo</p><p class="text-xs text-gray-500 mt-0.5">Rechaza cero rostros, dos o más personas, rostro pequeño, mal encuadre, rotación excesiva o geometría insuficiente antes de enviar la imagen.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Detección más robusta en el servidor</p><p class="text-xs text-gray-500 mt-0.5">El detector pasa de 320×320 a 640×640 por defecto, configurable. Se separa detección, validación geométrica, alineación, embedding y búsqueda.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Sin tocar la identidad</p><p class="text-xs text-gray-500 mt-0.5">No se modificaron los umbrales de identidad, los embeddings existentes, la identidad de las clientas ni las reglas de consentimiento.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Limitación vigente</p><p class="text-xs text-gray-500 mt-0.5">Falta el piloto con hardware de tienda y fotografías consentidas para medir detección, reconocimiento correcto, falsos positivos, recaptura y latencia. Sin eso no se puede afirmar un porcentaje real de precisión.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> reporte de desarrollo del 17-sep-2026; confirmación de despliegue del 18-sep-2026; ESTADO.md.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-09-13 merge -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e0913')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Estable</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">13 de septiembre de 2026</span>
+            <span class="text-xs font-semibold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">🧩 Integración</span>
+          </div>
+          <p class="text-gray-700 font-medium">Merge y despliegue de API y kiosko a producción</p>
+          <p class="text-gray-400 text-sm mt-1">Entran instrumentación facial, el tipo de foto en el enrolamiento y el ajuste del umbral de coincidencia dudosa.</p>
+        </div>
+        <span id="icon-e0913" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e0913" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-indigo-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Qué cambió</p><p class="text-xs text-gray-500 mt-0.5">Instrumentación del flujo facial, umbral de coincidencia dudosa en 0.45 (antes documentado en 0.55) y envío del tipo de foto «kiosko» al registrar el rostro.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Despliegue verificado</p><p class="text-xs text-gray-500 mt-0.5">Ambos servicios quedaron activos con el commit de merge y respondieron correctamente en sus verificaciones de salud.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Lo que no quedó certificado</p><p class="text-xs text-gray-500 mt-0.5">No se ejecutó una captura facial real en producción, así que el reconocimiento y la galería histórica no quedaron certificados por esta operación. El histórico sin consentimiento siguió excluido.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> reporte de desarrollo del 13-sep-2026, sección de merge y despliegue de PRs.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2026-09-06 privacidad -->
+    <div class="mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <button onclick="toggleVersion('e0906')" class="w-full text-left px-6 py-5 flex items-start gap-4 hover:bg-gray-50 transition-colors">
+        <div class="flex-shrink-0 pt-0.5"><span class="bg-gray-400 text-white text-xs font-bold px-2.5 py-1 rounded-full">Estable</span></div>
+        <div class="flex-grow">
+          <div class="flex flex-wrap items-center gap-3 mb-1">
+            <span class="text-lg font-bold text-gray-900">6 de septiembre de 2026</span>
+            <span class="text-xs font-semibold text-green-700 bg-green-50 px-2 py-0.5 rounded">🔒 Privacidad</span>
+          </div>
+          <p class="text-gray-700 font-medium">Controles de privacidad desplegados en modo estricto</p>
+          <p class="text-gray-400 text-sm mt-1">Consentimiento por visita y finalidad, modo solo voz, cuarentena del histórico y reportes firmados con vencimiento.</p>
+        </div>
+        <span id="icon-e0906" class="text-gray-400 text-sm mt-1">▼</span>
+      </button>
+      <div id="body-e0906" class="hidden border-t border-gray-100 px-6 py-5 space-y-4">
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Base técnica en producción</p><p class="text-xs text-gray-500 mt-0.5">El modo estricto quedó activo con verificación de salud correcta, rechazo sin autenticación y bloqueo de orígenes no permitidos.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Histórico en cuarentena</p><p class="text-xs text-gray-500 mt-0.5">Las fotos, embeddings y reportes antiguos sin consentimiento verificable no participan del match ni de los reportes mientras no exista una base legal aprobada.</p></div></div>
+        <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Pendiente legal</p><p class="text-xs text-gray-500 mt-0.5">Ratificar el aviso definitivo (responsable, proveedores, transferencias y plazos), respaldo fresco y rotación de secretos históricos.</p></div></div>
+        <div class="bg-gray-50 rounded-lg p-3">
+          <p class="text-xs text-gray-500"><i class="fas fa-link text-gray-400 mr-1"></i><strong>Fuente:</strong> reporte de desarrollo del 08-sep-2026; ESTADO.md del proyecto.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 mt-8">
+      <h2 class="text-lg font-bold text-gray-900 mb-3"><i class="fas fa-circle-info text-blue-500 mr-2"></i>Cómo leer este changelog</h2>
+      <ul class="list-disc list-inside text-gray-600 text-sm space-y-2 ml-1">
+        <li>Una entrada existe sólo si el cambio está integrado en la rama principal o desplegado, según lo que diga la fuente.</li>
+        <li>Las limitaciones se declaran en la misma entrada: no se presentan como resueltas.</li>
+        <li>Las fechas de desarrollo y de integración se distinguen cuando no coinciden.</li>
+        <li>Para el detalle operativo, ver la <a href="guia-rapida.html" class="text-blue-600 hover:underline">guía rápida del kiosko</a>.</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-lg font-bold">SAMI</h3>
+        <p class="text-sm text-gray-400">Asistente de voz para tiendas · Softify</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-white transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-white transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="hover:text-white transition-colors">Softify</a>
+      </div>
+    </div>
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    function toggleVersion(id) {
+      var body = document.getElementById('body-' + id);
+      var icon = document.getElementById('icon-' + id);
+      if (!body || !icon) return;
+      var hidden = body.classList.toggle('hidden');
+      icon.textContent = hidden ? '▼' : '▲';
+    }
+  </script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#1d4ed8';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

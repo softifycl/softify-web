@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAMI — Asistente de voz con análisis de piel para tienda física | Softify</title>
+  <meta name="description" content="SAMI es el asistente de voz para tienda física: reconoce a tu cliente, lee el análisis de piel LUMINI, recomienda productos del catálogo Shopify y entrega un reporte con QR. Integra fidelización y WhatsApp.">
+  <meta name="keywords" content="asistente de voz tienda física, análisis de piel, LUMINI, recomendación de productos Shopify, kiosko inteligente, reconocimiento facial tienda, fidelización Smile.io, WhatsApp post compra, SAMI, Softify">
+  <meta name="author" content="Softify">
+  <link rel="canonical" href="https://sami.softify.cl/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SAMI — Asistente de voz con análisis de piel para tienda física">
+  <meta property="og:description" content="Reconoce a tu cliente, lee su análisis de piel LUMINI y recomienda productos reales de tu catálogo Shopify. Con reporte QR, analítica propia y feedback post-compra.">
+  <meta property="og:url" content="https://sami.softify.cl/">
+  <meta property="og:site_name" content="Softify">
+  <meta property="og:locale" content="es_CL">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="SAMI — Asistente de voz para tienda física">
+  <meta name="twitter:description" content="Análisis de piel LUMINI + catálogo Shopify + voz. Recomendaciones personalizadas en el kiosko y reporte con QR.">
+
+  <!-- Schema.org structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SAMI",
+    "alternateName": ["SAMI Yeppo", "Asistente SAMI"],
+    "applicationCategory": "BusinessApplication",
+    "applicationSubCategory": "Retail Personalization & In-Store Assistant",
+    "operatingSystem": "Web (kiosko en tienda física)",
+    "url": "https://sami.softify.cl/",
+    "description": "Asistente de voz para tienda física que identifica al cliente por reconocimiento facial, lee el análisis de piel del kiosko LUMINI, recomienda productos del catálogo Shopify en tiempo real e integra fidelización y seguimiento por WhatsApp.",
+    "featureList": [
+      "Identificación de clientes por reconocimiento facial",
+      "Lectura del análisis de piel LUMINI (8 métricas)",
+      "Recomendación sobre el catálogo Shopify real (stock y precio CLP)",
+      "Tarjetas de producto con la razón de cada recomendación",
+      "Reporte breve por QR con enlace «Ver en tienda»",
+      "Analítica propia en PostgreSQL, sin Google Analytics",
+      "Feedback post-compra de 3 valores",
+      "Integración con fidelización Smile.io",
+      "Seguimiento por WhatsApp con consentimiento",
+      "Consentimiento versionado y modo anónimo solo voz"
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "Softify",
+      "url": "https://softify.cl"
+    },
+    "audience": {
+      "@type": "Audience",
+      "audienceType": "Tiendas físicas de belleza y cuidado de la piel con catálogo Shopify"
+    }
+  }
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:1024px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+  <header class="bg-gradient-to-r from-fuchsia-700 to-pink-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="index.html" class="text-3xl font-bold flex items-center gap-2">
+        <i class="fas fa-microphone-lines"></i>
+        <span>SAMI</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+        <a href="#como-funciona" class="hover:text-pink-200 transition-colors">Cómo funciona</a>
+        <a href="#beneficios" class="hover:text-pink-200 transition-colors">Beneficios</a>
+        <a href="#privacidad" class="hover:text-pink-200 transition-colors">Privacidad</a>
+        <a href="mailto:hola@softify.cl?subject=Demo%20SAMI" class="px-4 py-2 bg-white text-fuchsia-700 rounded-md hover:bg-gray-100 transition-all font-medium">Solicitar demo</a>
+      </nav>
+      <!-- Hamburger button -->
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10 flex-grow">
+    <!-- Hero -->
+    <section class="text-center mb-12 max-w-3xl mx-auto">
+      <div class="inline-flex items-center gap-2 bg-pink-100 text-fuchsia-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+        <i class="fas fa-store"></i> Operando en tienda física
+      </div>
+      <h1 class="text-3xl font-bold text-fuchsia-700 mb-4">SAMI: el asistente de voz que conoce a tu cliente</h1>
+      <p class="text-gray-600 text-lg leading-relaxed">
+        SAMI atiende en el kiosko de tu tienda: reconoce a la clienta, lee su análisis de piel LUMINI y le recomienda
+        productos reales de tu catálogo Shopify, conversando por voz. Sin formularios, sin adivinar.
+      </p>
+      <div class="mt-8 flex justify-center gap-4 flex-wrap">
+        <a href="mailto:hola@softify.cl?subject=Demo%20SAMI" class="px-6 py-3 bg-fuchsia-600 text-white font-semibold rounded-lg hover:bg-fuchsia-700 transition-colors shadow-md">
+          <i class="fas fa-comments mr-2"></i>Solicitar una demo
+        </a>
+        <a href="#como-funciona" class="px-6 py-3 border border-fuchsia-600 text-fuchsia-700 font-semibold rounded-lg hover:bg-pink-50 transition-colors">
+          <i class="fas fa-arrow-down mr-2"></i>Ver cómo funciona
+        </a>
+      </div>
+    </section>
+
+    <!-- Qué es -->
+    <section class="mb-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+        <div>
+          <h2 class="text-2xl font-bold text-fuchsia-700 mb-4">Qué es SAMI</h2>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            SAMI es un asistente de voz para tienda física que se instala como aplicación compañera en el mismo kiosko
+            LUMINI. El kiosko conserva su captura y su análisis de piel calibrado; SAMI suma la conversación, la
+            identificación de la clienta, la recomendación y la personalización.
+          </p>
+          <p class="text-gray-700 leading-relaxed mb-4">
+            En cada atención SAMI lee las <strong>8 métricas del análisis de piel</strong> (poros, melanina, hemoglobina,
+            acné, arrugas, sebo, hidratación y ojeras), las cruza con el historial de compras y con el catálogo real de
+            Shopify —con stock, precio en pesos y foto— y arma una recomendación que puede explicar en voz alta.
+          </p>
+          <p class="text-gray-700 leading-relaxed">
+            El resultado es una atención de mostrador que no empieza de cero: la clienta se siente reconocida y el equipo
+            de tienda gana tiempo para lo que de verdad requiere una persona.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-6">
+          <h3 class="text-lg font-bold text-gray-800 mb-4"><i class="fas fa-diagram-project text-fuchsia-600 mr-2"></i>Cómo se arma la atención</h3>
+          <ol class="space-y-3 text-sm">
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-100 text-fuchsia-700 font-bold flex items-center justify-center">1</span>
+              <span class="text-gray-600"><strong class="text-gray-800">Kiosko LUMINI:</strong> captura y análisis de piel local, con su hardware y calibración originales.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-100 text-fuchsia-700 font-bold flex items-center justify-center">2</span>
+              <span class="text-gray-600"><strong class="text-gray-800">SAMI:</strong> reconocimiento facial, voz y conversación en el mismo equipo.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-100 text-fuchsia-700 font-bold flex items-center justify-center">3</span>
+              <span class="text-gray-600"><strong class="text-gray-800">Catálogo Shopify:</strong> productos que existen, con stock y precio del día.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="flex-shrink-0 w-7 h-7 rounded-full bg-pink-100 text-fuchsia-700 font-bold flex items-center justify-center">4</span>
+              <span class="text-gray-600"><strong class="text-gray-800">Reporte y datos:</strong> QR para la clienta y analítica propia para la tienda.</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Beneficios -->
+    <section id="beneficios" class="mb-16 scroll-mt-24">
+      <h2 class="text-2xl font-bold text-fuchsia-700 mb-6 text-center">Qué gana tu tienda</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-user-check"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Atención personalizada</h3>
+          <p class="text-gray-600 leading-relaxed">SAMI identifica a la clienta por rostro, con respaldo por nombre y confirmación de año de nacimiento. Recuerda su historial y retoma la conversación donde quedó, no desde un guion genérico.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-comment-dots"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Tarjetas con el porqué</h3>
+          <p class="text-gray-600 leading-relaxed">Cada recomendación viene en una tarjeta con imagen, precio, oferta y stock, y con la razón: qué métrica de piel la justifica, si es recompra o si completa la rutina. La clienta entiende por qué le sirve.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-qrcode"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Reporte QR con «Ver en tienda»</h3>
+          <p class="text-gray-600 leading-relaxed">Al terminar, la clienta escanea un QR y recibe un reporte breve con sus tarjetas. Cada producto trae el enlace «Ver en tienda» con seguimiento por producto, para que la compra siga en la tienda online.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-chart-column"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Analítica propia, sin Google Analytics</h3>
+          <p class="text-gray-600 leading-relaxed">Los eventos del kiosko viven en PostgreSQL, se cruzan con las órdenes de Shopify y se consultan en tableros de solo lectura. Los datos de tus clientas quedan en tu infraestructura, no en un tercero de publicidad.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-star-half-stroke"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Feedback post-compra</h3>
+          <p class="text-gray-600 leading-relaxed">Después de la compra, la clienta puede opinar con tres valores simples desde el kiosko. El recomendador usa esa opinión para no volver a ofrecer lo que no funcionó y para desempatar entre candidatos parecidos.</p>
+        </div>
+        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
+          <div class="text-fuchsia-500 text-4xl mb-4"><i class="fas fa-gift"></i></div>
+          <h3 class="text-2xl font-bold text-gray-800 mb-3">Fidelización y WhatsApp</h3>
+          <p class="text-gray-600 leading-relaxed">SAMI se integra con Smile.io para que la atención sume puntos, y permite seguir conversando por WhatsApp con consentimiento propio de la clienta. El equipo mantiene el control: frecuencia, horarios y modo piloto.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo funciona -->
+    <section id="como-funciona" class="mb-16 scroll-mt-24">
+      <div class="bg-pink-50 p-8 rounded-lg">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl font-bold text-fuchsia-700 mb-2 text-center">Cómo funciona en 4 pasos</h2>
+          <p class="text-gray-700 mb-8 text-center">Una atención completa en el kiosko, en el tiempo de una conversación de mostrador.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <p class="text-fuchsia-700 font-bold mb-1"><span class="inline-flex w-7 h-7 rounded-full bg-fuchsia-600 text-white items-center justify-center mr-2">1</span>Acepta la atención</p>
+              <p class="text-sm text-gray-600">La clienta se acerca al kiosko y elige cómo atenderse: modo personalizado, con su historial, o modo anónimo solo voz. El consentimiento queda registrado por visita y por finalidad.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <p class="text-fuchsia-700 font-bold mb-1"><span class="inline-flex w-7 h-7 rounded-full bg-fuchsia-600 text-white items-center justify-center mr-2">2</span>SAMI la reconoce y lee su piel</p>
+              <p class="text-sm text-gray-600">El reconocimiento facial la identifica; si no hay coincidencia, SAMI pide su nombre y confirma con el año de nacimiento. Luego lee el análisis LUMINI: 8 métricas de su piel.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <p class="text-fuchsia-700 font-bold mb-1"><span class="inline-flex w-7 h-7 rounded-full bg-fuchsia-600 text-white items-center justify-center mr-2">3</span>Recomienda y explica</p>
+              <p class="text-sm text-gray-600">Cruza piel, historial de compras y catálogo Shopify real. Muestra tarjetas con la razón de cada producto y conversa por voz: puede responder dudas de stock, precio o rutina.</p>
+            </div>
+            <div class="bg-white rounded-lg p-5 shadow-sm">
+              <p class="text-fuchsia-700 font-bold mb-1"><span class="inline-flex w-7 h-7 rounded-full bg-fuchsia-600 text-white items-center justify-center mr-2">4</span>Cierra con QR y seguimiento</p>
+              <p class="text-sm text-gray-600">La clienta escanea el QR y se lleva su reporte con «Ver en tienda». Si autoriza, recibe el seguimiento por WhatsApp y su atención suma puntos de fidelización.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacidad -->
+    <section id="privacidad" class="mb-16 scroll-mt-24">
+      <div class="bg-white rounded-lg shadow p-8">
+        <div class="max-w-3xl mx-auto">
+          <h2 class="text-2xl font-bold text-fuchsia-700 mb-4"><i class="fas fa-shield-halved text-fuchsia-600 mr-2"></i>Privacidad desde el diseño</h2>
+          <p class="text-gray-700 mb-4">
+            SAMI trata datos de rostro y de piel, así que el consentimiento no es un texto al final: es parte del flujo.
+            Cada visita registra su propia autorización, separada por finalidad.
+          </p>
+          <ul class="space-y-2 text-gray-600">
+            <li class="flex gap-2"><i class="fas fa-check text-fuchsia-600 mt-1"></i><span>Modo anónimo solo voz, para quien no quiere identificarse.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-fuchsia-600 mt-1"></i><span>Los datos de contacto no se exponen en la conversación del kiosko.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-fuchsia-600 mt-1"></i><span>Reportes con firma y vencimiento; se puede retirar el consentimiento.</span></li>
+            <li class="flex gap-2"><i class="fas fa-check text-fuchsia-600 mt-1"></i><span>Acceso a perfiles y enrolamiento protegido por clave interna y tokens de vigencia corta.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Estado -->
+    <section class="mb-16">
+      <div class="max-w-3xl mx-auto border-l-4 border-fuchsia-400 bg-white p-6 rounded-r-lg shadow-sm">
+        <h2 class="text-lg font-bold text-gray-800 mb-2">Estado del producto</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          SAMI opera hoy como kiosko web en tienda física, con identificación facial, lectura LUMINI y recomendación
+          sobre el catálogo Shopify en producción. La analítica, el reporte QR y el feedback post-compra se habilitan
+          por etapas en cada tienda. El seguimiento por WhatsApp se activa con consentimiento y comienza en modo piloto
+          controlado. Podemos mostrarte el alcance exacto para tu operación en una demo.
+        </p>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="bg-gradient-to-r from-fuchsia-700 to-pink-500 text-white p-8 rounded-lg">
+      <div class="max-w-3xl mx-auto text-center">
+        <h2 class="text-2xl font-bold mb-3">¿Quieres ver a SAMI atendiendo en tu tienda?</h2>
+        <p class="text-pink-50 mb-6">
+          Te mostramos el flujo completo con tu catálogo: identificación, análisis de piel, recomendación con el porqué
+          y reporte QR. Sin compromiso y con tus propios productos.
+        </p>
+        <a href="mailto:hola@softify.cl?subject=Demo%20SAMI" class="inline-block px-6 py-3 bg-white text-fuchsia-700 font-semibold rounded-lg hover:bg-gray-100 transition-colors shadow-md">
+          <i class="fas fa-envelope mr-2"></i>Escribir a Softify
+        </a>
+        <p class="text-sm text-pink-100 mt-4">También puedes conocer el resto de las soluciones Softify en <a href="https://softify.cl" class="underline hover:text-white">softify.cl</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-4 md:mb-0">
+          <h3 class="text-xl font-bold mb-2">SAMI</h3>
+          <p class="text-sm text-gray-400">Asistente de voz y análisis de piel para tienda física</p>
+        </div>
+        <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+          <a href="index.html" class="text-gray-300 hover:text-white transition-colors">Inicio</a>
+          <a href="#como-funciona" class="text-gray-300 hover:text-white transition-colors">Cómo funciona</a>
+          <a href="#beneficios" class="text-gray-300 hover:text-white transition-colors">Beneficios</a>
+          <a href="mailto:hola@softify.cl?subject=Demo%20SAMI" class="text-gray-300 hover:text-white transition-colors">Contacto</a>
+          <a href="https://softify.cl" class="text-gray-300 hover:text-white transition-colors">Softify</a>
+        </div>
+      </div>
+      <div class="mt-6 text-center text-sm text-gray-400">
+        <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#a21caf';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      // Cerrar menú al hacer click en un link
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

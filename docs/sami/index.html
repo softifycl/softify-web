@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documentación SAMI - Asistente de voz para tiendas | Softify</title>
+  <meta name="description" content="Documentación de SAMI: cómo opera el kiosko (consentimiento, enrolamiento facial, recomendaciones y reporte QR), estado del proyecto y changelog de cambios verificados.">
+  <meta name="robots" content="index,follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:1024px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>SAMI</span>
+        <span class="text-sm font-normal text-blue-100 hidden sm:inline">Documentación</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-blue-200 transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-blue-200 transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="px-4 py-2 bg-white text-blue-600 rounded-md hover:bg-gray-100 transition-all font-medium">Softify</a>
+      </nav>
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menú">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10 flex-grow max-w-5xl">
+
+    <section class="text-center mb-10">
+      <h1 class="text-3xl sm:text-4xl font-bold text-blue-600 mb-3">
+        <i class="fas fa-book-open mr-2"></i>
+        Documentación SAMI
+      </h1>
+      <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">
+        SAMI es el asistente de voz de Yeppo para tiendas físicas: reconoce a la clienta, lee su análisis de piel
+        del kiosko LUMINI, recomienda productos del catálogo real de Shopify y entrega un reporte por código QR.
+      </p>
+    </section>
+
+    <div class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-5 mb-10">
+      <p class="text-blue-900 text-sm leading-relaxed">
+        <i class="fas fa-circle-info mr-2"></i>
+        <strong>Estado hoy:</strong> SAMI opera como <strong>kiosko web</strong> en el navegador de la tienda.
+        No existe APK ni app Android: la app compañera Android es un entregable futuro del proyecto.
+      </p>
+    </div>
+
+    <!-- Accesos principales -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+      <a href="guia-rapida.html" class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-7 hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-600 flex items-center justify-center text-xl mb-4">
+          <i class="fas fa-route"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transition-colors">Guía rápida de operación</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          El recorrido completo del kiosko: consentimiento, enrolamiento facial, análisis de piel,
+          recomendaciones, reporte QR y seguimiento por WhatsApp.
+        </p>
+        <span class="inline-flex items-center gap-2 text-blue-600 text-sm font-semibold mt-4">
+          Abrir guía <i class="fas fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="changelog.html" class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-7 hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4">
+          <i class="fas fa-code-branch"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-purple-600 transition-colors">Changelog</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Cambios integrados y verificados, con fecha, alcance y fuente: tarjetas de producto,
+          reporte QR, analítica propia, feedback post-compra y migraciones.
+        </p>
+        <span class="inline-flex items-center gap-2 text-purple-600 text-sm font-semibold mt-4">
+          Ver historial <i class="fas fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="analitica-eventos.html" class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-7 hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-xl bg-green-100 text-green-600 flex items-center justify-center text-xl mb-4">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-green-600 transition-colors">Analítica y eventos</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Contrato de eventos, tablas y vistas para consultar la analítica del kiosko en Metabase sin tocar datos personales.
+        </p>
+        <span class="inline-flex items-center gap-2 text-green-600 text-sm font-semibold mt-4">
+          Ver contrato <i class="fas fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+
+      <a href="runbook-despliegue-rollback.html" class="group bg-white rounded-2xl shadow-sm border border-gray-100 p-7 hover:shadow-md transition-shadow">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl mb-4">
+          <i class="fas fa-rocket"></i>
+        </div>
+        <h2 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-amber-600 transition-colors">Despliegue y rollback</h2>
+        <p class="text-gray-600 text-sm leading-relaxed">
+          Orden de migraciones, variables, verificación y rollback para analítica, reporte QR y feedback post-compra.
+        </p>
+        <span class="inline-flex items-center gap-2 text-amber-600 text-sm font-semibold mt-4">
+          Abrir runbook <i class="fas fa-arrow-right text-xs"></i>
+        </span>
+      </a>
+    </section>
+
+    <!-- Qué es SAMI -->
+    <section class="bg-white rounded-lg shadow-md p-8 mb-10">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+        <i class="fas fa-circle-question text-blue-500 mr-3"></i>
+        Qué es SAMI
+      </h2>
+      <p class="text-gray-700 leading-relaxed mb-4">
+        SAMI es una capa de atención sobre el kiosko de análisis de piel: conversa por voz, identifica a la clienta
+        por reconocimiento facial y usa el resultado del análisis para recomendar productos concretos del catálogo
+        de Yeppo. La captura y el análisis calibrado siguen siendo del kiosko LUMINI; SAMI agrega la voz, el match
+        facial, la recomendación y la personalización.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+        <div class="bg-gray-50 rounded-lg p-4 border border-gray-100">
+          <p class="font-semibold text-gray-800 text-sm mb-1"><i class="fas fa-user-check text-blue-500 mr-2"></i>Identificación</p>
+          <p class="text-gray-600 text-sm leading-relaxed">Reconocimiento facial ArcFace con umbral de coincidencia y confirmación por año de nacimiento cuando el match es dudoso.</p>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4 border border-gray-100">
+          <p class="font-semibold text-gray-800 text-sm mb-1"><i class="fas fa-droplet text-blue-500 mr-2"></i>Análisis de piel</p>
+          <p class="text-gray-600 text-sm leading-relaxed">SAMI lee el resultado que el kiosko LUMINI ya calculó en el equipo y lo traduce a un resumen comprensible para la clienta.</p>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4 border border-gray-100">
+          <p class="font-semibold text-gray-800 text-sm mb-1"><i class="fas fa-bag-shopping text-blue-500 mr-2"></i>Recomendación</p>
+          <p class="text-gray-600 text-sm leading-relaxed">Productos del catálogo Shopify real, con precio, disponibilidad y el motivo de la recomendación a la vista.</p>
+        </div>
+        <div class="bg-gray-50 rounded-lg p-4 border border-gray-100">
+          <p class="font-semibold text-gray-800 text-sm mb-1"><i class="fas fa-qrcode text-blue-500 mr-2"></i>Reporte QR</p>
+          <p class="text-gray-600 text-sm leading-relaxed">La clienta se lleva el resumen en su teléfono mediante un enlace firmado, con vencimiento y revocable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cómo está armado -->
+    <section class="bg-white rounded-lg shadow-md p-8 mb-10">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4 flex items-center">
+        <i class="fas fa-layer-group text-blue-500 mr-3"></i>
+        Cómo está armado
+      </h2>
+      <div class="space-y-4 text-gray-700 leading-relaxed">
+        <div class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+          <p><strong>Kiosko web</strong> (<code class="text-sm bg-gray-100 px-1 rounded">yeppo-voice-assistant</code>): interfaz de conversación, consentimiento, cámara, tarjetas de producto y pantalla final con QR. Corre en el navegador del equipo de tienda.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+          <p><strong>API</strong> (<code class="text-sm bg-gray-100 px-1 rounded">sami-lumini</code>): identificación facial, recomendador, catálogo Shopify, privacidad, analítica y reportes. Desplegada en Railway.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+          <p><strong>Kiosko LUMINI</strong>: equipo Android que captura con flash y hace el análisis de piel local. SAMI consume ese resultado; no lo recalcula.</p>
+        </div>
+        <div class="flex items-start gap-3">
+          <span class="mt-1.5 w-2 h-2 rounded-full bg-blue-400 flex-shrink-0"></span>
+          <p><strong>Integraciones</strong>: Shopify (catálogo y clientas), Smile.io (lealtad) y WhatsApp (seguimiento y feedback).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Documentos de referencia -->
+    <section class="bg-white rounded-lg shadow-md p-8 mb-10">
+      <h2 class="text-2xl font-bold text-gray-800 mb-2 flex items-center">
+        <i class="fas fa-folder-open text-blue-500 mr-3"></i>
+        Fuentes de esta documentación
+      </h2>
+      <p class="text-gray-600 text-sm mb-5">
+        Todo lo publicado aquí sale de documentos del proyecto SAMI. No se agregan fechas, cifras ni funciones
+        que no estén en esas fuentes.
+      </p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-gray-100 text-gray-700 text-left">
+              <th class="px-4 py-3 font-semibold border-b border-gray-200">Documento</th>
+              <th class="px-4 py-3 font-semibold border-b border-gray-200">Qué aporta</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-600">
+            <tr class="border-b border-gray-100">
+              <td class="px-4 py-3 font-medium text-gray-800">README del proyecto</td>
+              <td class="px-4 py-3">Arquitectura, stack, integraciones y pendientes.</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="px-4 py-3 font-medium text-gray-800">ESTADO.md</td>
+              <td class="px-4 py-3">Estado por componente, umbrales y cambios recientes.</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="px-4 py-3 font-medium text-gray-800">Reportes de desarrollo 08 y 13 sep 2026</td>
+              <td class="px-4 py-3">Privacidad, integraciones, parser LUMINI y merge a producción.</td>
+            </tr>
+            <tr class="border-b border-gray-100">
+              <td class="px-4 py-3 font-medium text-gray-800">Reporte de desarrollo 17 sep 2026</td>
+              <td class="px-4 py-3">Mejoras de detección facial y despliegue.</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-medium text-gray-800">Reporte de desarrollo 09 oct 2026</td>
+              <td class="px-4 py-3">Coach por WhatsApp, permisos y estado de producción.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Alcance -->
+    <div class="bg-amber-50 border border-amber-200 rounded-lg p-5">
+      <p class="text-amber-800 text-sm leading-relaxed">
+        <i class="fas fa-triangle-exclamation mr-2"></i>
+        <strong>Alcance:</strong> esta documentación describe el producto y su operación. Los pendientes técnicos,
+        legales y de calibración (por ejemplo, el piloto de precisión facial con hardware de tienda y la validación
+        jurídica del aviso de privacidad) se mantienen como pendientes y no se presentan aquí como terminados.
+      </p>
+    </div>
+
+  </main>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-lg font-bold">SAMI</h3>
+        <p class="text-sm text-gray-400">Asistente de voz para tiendas · Softify</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-white transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-white transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="hover:text-white transition-colors">Softify</a>
+      </div>
+    </div>
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#1d4ed8';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>

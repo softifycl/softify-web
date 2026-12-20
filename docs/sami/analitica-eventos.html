@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analítica y eventos | Documentación SAMI | Softify</title>
+  <meta name="description" content="Contrato de eventos, tablas y vistas de analítica del kiosko SAMI para Metabase.">
+  <meta name="robots" content="index,follow">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:1024px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
+
+  <header class="bg-gradient-to-r from-blue-700 to-blue-500 text-white shadow-lg" style="position:relative;">
+    <div class="container mx-auto px-4 py-6 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold flex items-center gap-2">
+        <i class="fas fa-wand-magic-sparkles"></i>
+        <span>SAMI</span>
+        <span class="text-sm font-normal text-blue-100 hidden sm:inline">Documentación</span>
+      </a>
+      <nav id="main-nav" class="md:flex gap-6 items-center text-sm font-medium">
+        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-blue-200 transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-blue-200 transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="px-4 py-2 bg-white text-blue-600 rounded-md hover:bg-gray-100 transition-all font-medium">Softify</a>
+      </nav>
+      <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menú">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-10 flex-grow max-w-5xl">
+<section class="text-center mb-8">
+  <h1 class="text-3xl sm:text-4xl font-bold text-blue-600 mb-3"><i class="fas fa-chart-line mr-2"></i>Analítica y eventos</h1>
+  <p class="text-gray-600 text-lg leading-relaxed max-w-3xl mx-auto">Contrato de eventos, tablas y vistas para que el equipo de datos consulte la analítica del kiosko en Metabase sin tocar datos personales.</p>
+</section>
+
+<section class="bg-blue-50 border-l-4 border-blue-500 rounded-lg p-5 mb-10">
+  <p class="text-blue-900 text-sm leading-relaxed"><i class="fas fa-circle-info mr-2"></i><strong>Decisión (4-oct-2026):</strong> la analítica vive en nuestra base PostgreSQL y se mira con Metabase. No se usa Google Analytics: el kiosko es un solo dispositivo, la página del QR no carga scripts y los datos se cruzan con las órdenes de Shopify por clienta.</p>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-database text-blue-500 mr-3"></i>Qué se guarda</h2>
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm border-collapse">
+    <thead><tr class="bg-gray-100 text-left"><th class="p-3 border">Tabla / vista</th><th class="p-3 border">Contenido</th><th class="p-3 border">Datos personales</th></tr></thead>
+    <tbody>
+      <tr><td class="p-3 border"><code>analytics_events</code></td><td class="p-3 border">Eventos de lista cerrada con <code>session_id</code>, <code>product_id</code>, tipo, posición y props en allowlist.</td><td class="p-3 border"><code>client_id</code> solo en visitas personalizadas atadas al consentimiento; nunca en solo voz.</td></tr>
+      <tr><td class="p-3 border"><code>shopify_order_lines</code></td><td class="p-3 border">Línea de orden: producto, fecha, cantidad, precio y <code>client_id</code>.</td><td class="p-3 border">Sin email, teléfono ni dirección.</td></tr>
+      <tr><td class="p-3 border"><code>analytics.funnel_daily</code></td><td class="p-3 border">Embudo diario por sesiones distintas.</td><td class="p-3 border">Agregado.</td></tr>
+      <tr><td class="p-3 border"><code>analytics.recommendations_by_product</code></td><td class="p-3 border">Mostrado, abierto y clics a tienda por producto y tipo.</td><td class="p-3 border">Agregado.</td></tr>
+      <tr><td class="p-3 border"><code>analytics.reco_conversion</code></td><td class="p-3 border">Recomendado a clienta identificada → comprado en 30 días.</td><td class="p-3 border">Agregado.</td></tr>
+      <tr><td class="p-3 border"><code>analytics.product_feedback_summary</code></td><td class="p-3 border">Resumen del feedback post-compra (una opinión vigente por clienta y producto).</td><td class="p-3 border">Agregado.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-list text-blue-500 mr-3"></i>Eventos</h2>
+  <h3 class="font-semibold text-gray-800 mb-2">Desde el kiosko — <code>POST /api/kiosk/events</code></h3>
+  <p class="text-gray-700 mb-3 text-sm">Lotes de hasta 20 eventos, con el scope <code>voice</code>. Tipos cerrados:</p>
+  <ul class="list-disc pl-6 text-gray-700 text-sm space-y-1 mb-5">
+    <li><code>session_started</code></li>
+    <li><code>client_identified</code></li>
+    <li><code>recommendation_shown</code></li>
+    <li><code>product_opened</code></li>
+    <li><code>takeaway_shown</code></li>
+    <li><code>takeaway_qr_opened</code></li>
+    <li><code>session_ended</code></li>
+  </ul>
+  <h3 class="font-semibold text-gray-800 mb-2">Desde el servidor</h3>
+  <ul class="list-disc pl-6 text-gray-700 text-sm space-y-1">
+    <li><code>report_viewed</code> — apertura de la página del QR.</li>
+    <li><code>report_store_click</code> — clic en «Ver en tienda» vía <code>GET /api/report/{session_id}/go/{posición}</code> (302 a la ficha).</li>
+    <li><code>feedback_recorded</code> — feedback post-compra registrado.</li>
+  </ul>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-comment-dots text-blue-500 mr-3"></i>Feedback post-compra</h2>
+  <p class="text-gray-700 mb-3 text-sm">Endpoint <code>POST /api/clients/{id}/product-feedback</code> — solo en visita personalizada atada a la clienta. Registra también <code>feedback_recorded</code>.</p>
+  <table class="w-full text-sm border-collapse mb-4">
+    <thead><tr class="bg-gray-100 text-left"><th class="p-3 border"><code>rating</code></th><th class="p-3 border">Significado</th></tr></thead>
+    <tbody>
+      <tr><td class="p-3 border">1</td><td class="p-3 border">Le encantó</td></tr>
+      <tr><td class="p-3 border">0</td><td class="p-3 border">Normal</td></tr>
+      <tr><td class="p-3 border">-1</td><td class="p-3 border">No le funcionó</td></tr>
+    </tbody>
+  </table>
+  <p class="text-gray-700 text-sm mb-3">Motivo opcional de lista cerrada: <code>irrito</code>, <code>sin_resultado</code>, <code>textura</code>, <code>aroma</code>, <code>precio</code>, <code>otro</code>. Sin texto libre.</p>
+  <p class="text-gray-700 text-sm">Uso en el recomendador: un −1 no se repone ni se vuelve a recomendar; si lo que tiene de una categoría no le funcionó, esa categoría vuelve a aceptar alternativas; el promedio bayesiano (peso 5 hacia 0) desempata candidatos; sin opiniones el resultado es idéntico al anterior. No se usan las opiniones de visitas con consentimiento retirado ni de clientas restringidas.</p>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-shield-halved text-blue-500 mr-3"></i>Reglas de privacidad</h2>
+  <ul class="list-disc pl-6 text-gray-700 text-sm space-y-2">
+    <li>Al retirar un consentimiento, sus eventos quedan con <code>client_id = NULL</code>; los conteos se conservan.</li>
+    <li>Las clientas con restricción no se sincronizan con Shopify.</li>
+    <li><code>privacy_admin.py erasure-plan</code> cuenta ambas tablas.</li>
+    <li>Las vistas excluyen <code>client_id</code>, <code>consent_id</code> y <code>session_id</code>. La vista auxiliar <code>analytics._recommended_to_client</code> no se otorga.</li>
+  </ul>
+</section>
+
+<section class="bg-white rounded-lg shadow-md p-8 mb-10">
+  <h2 class="text-2xl font-bold text-gray-800 mb-4"><i class="fas fa-key text-blue-500 mr-3"></i>Acceso desde Metabase</h2>
+  <p class="text-gray-700 text-sm mb-3">El rol <code>metabase_ro</code> es de solo lectura y solo lee las vistas de <code>analytics</code>. No puede leer <code>clients</code>, <code>face_embeddings</code>, <code>photos</code>, <code>kiosk_sessions</code> ni <code>analytics_events</code>. Se crea en <code>migrations/manual/analytics_readonly_role.sql</code> y luego se le asigna contraseña con <code>ALTER ROLE metabase_ro PASSWORD '…';</code>. Si existe una réplica de lectura, preferirla.</p>
+  <p class="text-gray-700 text-sm">Al sincronizar órdenes: <code>python api/analytics_orders_sync.py --days 90</code> como cron diario en Railway, con el mismo <code>DATABASE_URL</code>, <code>SHOPIFY_STORE</code> y <code>SHOPIFY_TOKEN</code> de <code>sami-api</code>.</p>
+</section>
+</main>
+
+  <footer class="bg-gray-800 text-gray-300 py-8 mt-12">
+    <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div>
+        <h3 class="text-lg font-bold">SAMI</h3>
+        <p class="text-sm text-gray-400">Asistente de voz para tiendas · Softify</p>
+      </div>
+      <div class="flex flex-wrap gap-6 text-sm">
+        <a href="index.html" class="hover:text-white transition-colors">Inicio</a>
+        <a href="guia-rapida.html" class="hover:text-white transition-colors">Guía rápida</a>
+        <a href="changelog.html" class="hover:text-white transition-colors">Changelog</a>
+        <a href="https://softify.cl/" class="hover:text-white transition-colors">Softify</a>
+      </div>
+    </div>
+    <div class="container mx-auto px-4 text-center text-sm text-gray-500 mt-4">&copy; 2026 Softify. Todos los derechos reservados.</div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var btn = document.getElementById('menu-btn');
+      var nav = document.getElementById('main-nav');
+      var bar1 = document.getElementById('bar1');
+      var bar2 = document.getElementById('bar2');
+      var bar3 = document.getElementById('bar3');
+      if (!btn || !nav) return;
+      btn.addEventListener('click', function() {
+        var isOpen = nav.classList.contains('mobile-open');
+        if (isOpen) {
+          nav.classList.remove('mobile-open');
+          nav.style.display = 'none';
+          bar1.style.transform = '';
+          bar2.style.opacity = '1';
+          bar3.style.transform = '';
+        } else {
+          nav.classList.add('mobile-open');
+          nav.style.display = 'flex';
+          nav.style.flexDirection = 'column';
+          nav.style.position = 'absolute';
+          nav.style.top = '100%';
+          nav.style.left = '0';
+          nav.style.right = '0';
+          nav.style.backgroundColor = '#1d4ed8';
+          nav.style.padding = '16px 24px';
+          nav.style.zIndex = '100';
+          nav.style.gap = '16px';
+          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
+          bar1.style.transform = 'translateY(8px) rotate(45deg)';
+          bar2.style.opacity = '0';
+          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        }
+      });
+      nav.querySelectorAll('a').forEach(function(link) {
+        link.addEventListener('click', function() {
+          if (nav.classList.contains('mobile-open')) {
+            nav.classList.remove('mobile-open');
+            nav.style.display = 'none';
+            bar1.style.transform = '';
+            bar2.style.opacity = '1';
+            bar3.style.transform = '';
+          }
+        });
+      });
+    });
+  </script>
+
+</body>
+</html>
