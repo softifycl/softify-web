@@ -4,6 +4,33 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Softify — Apps para Shopify: FreshStock FIFO, e-Boleta y Softify Bot</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://softify.cl/#org",
+        "name": "Softify",
+        "url": "https://softify.cl/",
+        "logo": "https://softify.cl/assets/softify-logo-web.png",
+        "email": "hola@softify.cl"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://softify.cl/#site",
+        "url": "https://softify.cl/",
+        "name": "Softify",
+        "inLanguage": "es",
+        "publisher": {
+          "@id": "https://softify.cl/#org"
+        }
+      }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
   <!-- SEO/social (technical baseline) -->
@@ -26,82 +53,56 @@
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#7c3aed">
+  <style>.skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#1e3a8a;padding:8px 16px;z-index:200;font-weight:600}.skip-link:focus{left:8px;top:8px}:focus-visible{outline:3px solid #facc15;outline-offset:2px}</style>
 </head>
 <body class="bg-gray-50 text-gray-800">
-  <header class="bg-blue-600 text-white">
-    <div class="container mx-auto px-4 py-6">
-      <h1 class="text-3xl font-bold">Softify</h1>
-      <p class="text-lg">Tu plataforma para aplicaciones integradas en Shopify</p>
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <header class="bg-blue-700 text-white">
+    <div class="container mx-auto px-4 py-6 flex items-center gap-4">
+      <img src="assets/softify-logo-web.png" alt="Softify" width="431" height="136" class="h-10 w-auto bg-white rounded px-2 py-1">
+      <p class="text-lg">Apps para tu tienda Shopify: inventario, boletas y atención al cliente</p>
     </div>
   </header>
 
-  <main class="container mx-auto px-4 py-10">
-    <section>
-      <h2 class="text-2xl font-bold text-blue-600 mb-6">Nuestras aplicaciones</h2>
+  <main id="contenido" class="container mx-auto px-4 py-10">
+    <section aria-labelledby="apps">
+      <h1 id="apps" class="text-2xl font-bold text-blue-800 mb-6">Nuestras aplicaciones para Shopify</h1>
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-        <!-- e-Boleta Chile -->
-        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div class="text-blue-500 text-3xl mb-3">
-            <i class="fas fa-receipt"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-700">e-Boleta Chile</h3>
-          <p class="text-gray-600 mt-2">
-            Una solución integrada para generar y gestionar boletas electrónicas desde tu tienda Shopify en Chile.
-          </p>
-          <a href="https://eboletas.softify.cl" class="mt-4 inline-block bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition-colors">
-            Ver más
-          </a>
-        </div>
-        <!-- FreshStock FIFO -->
-        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div class="text-green-500 text-3xl mb-3">
-            <i class="fas fa-boxes-stacked"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-700">FreshStock FIFO</h3>
-          <p class="text-gray-600 mt-2">
-            Gestión inteligente de inventario con método FIFO. Controla fechas de vencimiento y crea ofertas automáticas para productos perecederos.
-          </p>
-          <a href="https://freshstockfifo.softify.cl" class="mt-4 inline-block bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition-colors">
-            Ver más
-          </a>
-        </div>
-        <!-- Softify Bot -->
-        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div class="text-purple-500 text-3xl mb-3">
-            <i class="fas fa-robot"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-700">Softify Bot</h3>
-          <p class="text-gray-600 mt-2">
-            Chatbot multi-canal con IA para Shopify. Atiende WhatsApp, Instagram y Messenger, recupera carritos abandonados y personaliza respuestas por cliente.
-          </p>
-          <a href="https://bot.softify.cl" class="mt-4 inline-block bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 transition-colors">
-            Ver más
-          </a>
-        </div>
-        <!-- SAMI -->
-        <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-          <div class="text-fuchsia-500 text-3xl mb-3">
-            <i class="fas fa-microphone-lines"></i>
-          </div>
-          <h3 class="text-xl font-bold text-gray-700">SAMI</h3>
-          <p class="text-gray-600 mt-2">
-            Asistente de voz para tienda física. Reconoce a tu cliente, lee su análisis de piel LUMINI y recomienda productos del catálogo Shopify, con reporte QR y analítica propia.
-          </p>
-          <a href="https://sami.softify.cl" class="mt-4 inline-block bg-fuchsia-600 text-white px-4 py-2 rounded hover:bg-fuchsia-700 transition-colors">
-            Ver más
-          </a>
-        </div>
+        <article class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
+          <div class="text-green-700 text-3xl mb-3" aria-hidden="true"><i class="fas fa-boxes-stacked"></i></div>
+          <h2 class="text-xl font-bold text-gray-800">FreshStock FIFO</h2>
+          <p class="text-gray-700 mt-2 flex-grow">Controla lotes y vencimientos con FEFO/FIFO automático. Transferencias y conteos de inventario por lote entre sucursales, alertas de vencimiento y ofertas automáticas para productos perecederos.</p>
+          <a href="https://freshstockfifo.softify.cl" class="mt-4 inline-block self-start bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded transition-colors">Ver FreshStock FIFO</a>
+        </article>
+        <article class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
+          <div class="text-blue-700 text-3xl mb-3" aria-hidden="true"><i class="fas fa-receipt"></i></div>
+          <h2 class="text-xl font-bold text-gray-800">e-Boleta Chile</h2>
+          <p class="text-gray-700 mt-2 flex-grow">Boletas electrónicas SII para tu tienda Shopify en Chile: emisión automática, conversión a factura y portal de autoservicio para tus clientes.</p>
+          <a href="https://eboletas.softify.cl" class="mt-4 inline-block self-start bg-blue-700 hover:bg-blue-800 text-white px-4 py-2 rounded transition-colors">Ver e-Boleta Chile</a>
+        </article>
+        <article class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
+          <div class="text-purple-700 text-3xl mb-3" aria-hidden="true"><i class="fas fa-robot"></i></div>
+          <h2 class="text-xl font-bold text-gray-800">Softify Bot</h2>
+          <p class="text-gray-700 mt-2 flex-grow">Chatbot multi-canal con IA para Shopify. Atiende WhatsApp, Instagram y Messenger, recupera carritos abandonados y responde con tu catálogo.</p>
+          <a href="https://bot.softify.cl" class="mt-4 inline-block self-start bg-purple-700 hover:bg-purple-800 text-white px-4 py-2 rounded transition-colors">Ver Softify Bot</a>
+        </article>
+        <article class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow flex flex-col">
+          <div class="text-fuchsia-700 text-3xl mb-3" aria-hidden="true"><i class="fas fa-microphone-lines"></i></div>
+          <h2 class="text-xl font-bold text-gray-800">SAMI</h2>
+          <p class="text-gray-700 mt-2 flex-grow">Asistente de voz para tienda física. Reconoce a tu cliente, lee su análisis de piel LUMINI y recomienda productos del catálogo Shopify, con reporte QR y analítica propia.</p>
+          <a href="https://sami.softify.cl" class="mt-4 inline-block self-start bg-fuchsia-700 hover:bg-fuchsia-800 text-white px-4 py-2 rounded transition-colors">Ver SAMI</a>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="bg-gray-800 text-gray-300 py-6 mt-10">
     <div class="container mx-auto px-4 text-center">
-      <p class="mb-2">
-        <a href="changelog.html" class="text-gray-300 hover:text-white transition-colors">Changelog</a>
-        <span class="text-gray-500"> · </span>
+      <nav aria-label="Pie de página" class="mb-2">
+        <a href="changelog.html" class="text-gray-300 hover:text-white transition-colors">Changelog del Softify Setter</a>
+        <span class="text-gray-400" aria-hidden="true"> · </span>
         <a href="mailto:hola@softify.cl" class="text-gray-300 hover:text-white transition-colors">Contacto</a>
-      </p>
+      </nav>
       <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
     </div>
   </footer>
