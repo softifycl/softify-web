@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://freshstockfifo.softify.cl/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://freshstockfifo.softify.cl/changelog.html</loc>
@@ -10,7 +10,11 @@
   </url>
   <url>
     <loc>https://freshstockfifo.softify.cl/docs/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://freshstockfifo.softify.cl/docs/conteo-fisico-por-lote.html</loc>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://freshstockfifo.softify.cl/politicas-privacidad.html</loc>
