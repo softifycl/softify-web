@@ -1,0 +1,21 @@
+name: site-check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: SEO técnico, enlaces, JSON-LD y sitemap
+        run: npm run check
+      - name: Sitemaps al día
+        run: |
+          npm run sitemaps
+          git diff --exit-code -I'<lastmod>' -- '*/sitemap.xml' '*/robots.txt' || (echo 'Corré npm run sitemaps y commiteá el resultado' && exit 1)

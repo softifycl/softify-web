@@ -12,6 +12,26 @@
     .section-body.hidden { display: none; }
   </style>
 <style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:768px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
+  <!-- SEO/social (technical baseline) -->
+  <meta name="description" content="Historial de versiones de FreshStock FIFO: transferencias por lote entre sucursales, conteos, reajustes de stock, trazabilidad y ofertas por vencimiento para Shopify.">
+  <link rel="canonical" href="https://freshstockfifo.softify.cl/changelog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Changelog — FreshStock FIFO">
+  <meta property="og:description" content="Historial de versiones de FreshStock FIFO: transferencias por lote entre sucursales, conteos, reajustes de stock, trazabilidad y ofertas por vencimiento para Shopify.">
+  <meta property="og:url" content="https://freshstockfifo.softify.cl/changelog.html">
+  <meta property="og:site_name" content="Softify">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://freshstockfifo.softify.cl/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Changelog — FreshStock FIFO">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Changelog — FreshStock FIFO">
+  <meta name="twitter:description" content="Historial de versiones de FreshStock FIFO: transferencias por lote entre sucursales, conteos, reajustes de stock, trazabilidad y ofertas por vencimiento para Shopify.">
+  <meta name="twitter:image" content="https://freshstockfifo.softify.cl/og-image.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#7c3aed">
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
 
@@ -176,7 +196,7 @@
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Modal de Reajuste</p><p class="text-xs text-gray-500 mt-0.5">Desde la vista de inventario, cada lote tiene un botón "Reajustar stock" que abre un modal con: sucursal pre-seleccionada, selector de cantidad (+/- o ingreso manual directo), campo de motivo obligatorio, y confirmación.</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Control de Cantidad</p><p class="text-xs text-gray-500 mt-0.5">El ajuste puede ser positivo (añadir stock) o negativo (descontar stock). El botón "Reajustar stock" se habilita solo cuando el motivo está completo, evitando ajustes sin justificación.</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-green-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Ajustes por Sucursal</p><p class="text-xs text-gray-500 mt-0.5">Cada ajuste se registra contra una sucursal específica, permitiendo correcciones localizadas de inventario sin afectar otras ubicaciones.</p></div></div>
-            <img src="img/reajuste-stock-modal.png" alt="Modal de reajuste de stock — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
+            <img loading="lazy" src="docs/img/reajuste-stock-modal.png" alt="Modal de reajuste de stock — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
           </div>
         </div>
 
@@ -190,7 +210,7 @@
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Trazabilidad Completa</p><p class="text-xs text-gray-500 mt-0.5">Cada ajuste de stock queda registrado con: tipo de movimiento ("Corrección de inventario"), responsable ("FreshStock FIFO"), timestamp, sucursal, y desglose de cantidades (disponible, en existencia, no disponible, comprometido, entrante).</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Vista por Producto</p><p class="text-xs text-gray-500 mt-0.5">El historial se presenta por producto con navegación back, filtro por sucursal, y timestamps relativos ("Ahora mismo", "hace 3 minutos") para interpretación inmediata.</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Auditoría Operativa</p><p class="text-xs text-gray-500 mt-0.5">El historial permite auditar cada movimiento de inventario, identificar patrones de ajuste y justificar diferencias de stock ante controles internos o externos.</p></div></div>
-            <img src="img/reajuste-stock-historial.png" alt="Historial de ajustes de inventario — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
+            <img loading="lazy" src="docs/img/reajuste-stock-historial.png" alt="Historial de ajustes de inventario — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
           </div>
         </div>
 
@@ -217,7 +237,7 @@
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Vista de Inventario Responsive</p><p class="text-xs text-gray-500 mt-0.5">El listado de inventario se adapta al dispositivo: tabla tradicional en desktop y vista de tarjetas apiladas en mobile, con la misma información disponible en ambos formatos.</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Listado de Transferencias Agrupado</p><p class="text-xs text-gray-500 mt-0.5">Las transferencias se agrupan por documento con expansión en acordeón, paginación de 50 items por página y lazy loading, optimizando la navegación en pantallas pequeñas.</p></div></div>
             <div class="flex gap-3"><span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-yellow-500 flex-shrink-0"></span><div><p class="text-sm font-semibold text-gray-800">Acciones Touch-Friendly</p><p class="text-xs text-gray-500 mt-0.5">Botones y controles dimensionados para operación táctil en bodega o punto de venta, incluyendo el modal de reajuste de stock con controles +/- amplios.</p></div></div>
-            <img src="img/reajuste-stock-inventario.png" alt="Vista de inventario con botón Reajustar stock — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
+            <img loading="lazy" src="docs/img/reajuste-stock-inventario.png" alt="Vista de inventario con botón Reajustar stock — FreshStock FIFO" class="rounded-lg border border-gray-200 shadow-sm mt-3 max-w-full">
           </div>
         </div>
 

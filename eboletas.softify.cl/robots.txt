@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://eboletas.softify.cl/sitemap.xml
