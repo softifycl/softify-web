@@ -1,226 +1,308 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- SEO primario -->
-  <title>FreshStock FIFO — Control de Inventario FIFO y Vencimientos para Shopify | Softify</title>
-  <meta name="description" content="Gestiona el inventario de productos perecederos en Shopify con método FIFO. Controla fechas de vencimiento, recibe alertas automáticas y crea ofertas para reducir pérdidas. Ideal para alimentos, cosméticos y medicamentos.">
-  <meta name="keywords" content="inventario FIFO shopify, control vencimiento productos, app shopify perecederos, gestión inventario alimentos, FIFO shopify chile, freshstock, alertas vencimiento shopify">
+  <title>FreshStock FIFO — Control de vencimientos y lotes para Shopify (FEFO) | Softify</title>
+  <meta name="description" content="Controla vencimientos y lotes en Shopify con FEFO/FIFO automático. Transferencias y conteos de inventario por lote entre sucursales, alertas de vencimiento y ofertas automáticas para productos perecederos.">
+  <meta name="keywords" content="control de vencimientos shopify, inventario por lotes shopify, FEFO shopify, FIFO shopify, transferencias entre sucursales shopify, conteo de inventario por lote, app shopify perecederos, ofertas por vencimiento, alertas de vencimiento, freshstock">
   <meta name="author" content="Softify">
   <link rel="canonical" href="https://freshstockfifo.softify.cl/">
 
   <!-- Open Graph / Social -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="FreshStock FIFO — Inventario FIFO y Vencimientos para Shopify">
-  <meta property="og:description" content="Controla fechas de vencimiento, recibe alertas automáticas y crea ofertas para productos próximos a expirar. Reducción real de pérdidas para tiendas Shopify con productos perecederos.">
+  <meta property="og:title" content="FreshStock FIFO — Control de vencimientos y lotes para Shopify">
+  <meta property="og:description" content="FEFO/FIFO automático, transferencias y conteos por lote entre sucursales, alertas de vencimiento y ofertas automáticas para tiendas Shopify con productos perecederos.">
   <meta property="og:url" content="https://freshstockfifo.softify.cl/">
   <meta property="og:site_name" content="Softify">
   <meta property="og:locale" content="es_CL">
+  <meta property="og:image" content="https://freshstockfifo.softify.cl/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FreshStock FIFO — lotes, vencimientos FEFO y transferencias entre bodegas">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="FreshStock FIFO — Inventario FIFO para Shopify">
-  <meta name="twitter:description" content="Gestiona productos perecederos con método FIFO, alertas de vencimiento y ofertas automáticas en Shopify.">
+  <meta name="twitter:title" content="FreshStock FIFO — Control de vencimientos para Shopify">
+  <meta name="twitter:description" content="Lotes, vencimientos FEFO, transferencias y conteos por lote entre sucursales, y ofertas automáticas en Shopify.">
+  <meta name="twitter:image" content="https://freshstockfifo.softify.cl/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#15803d">
 
   <!-- Schema.org structured data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "FreshStock FIFO",
-    "alternateName": "FreshStock",
-    "applicationCategory": "BusinessApplication",
-    "applicationSubCategory": "Inventory Management",
-    "operatingSystem": "Web",
-    "url": "https://freshstockfifo.softify.cl/",
-    "downloadUrl": "https://apps.shopify.com/freshstock-fifo",
-    "description": "Aplicación de Shopify para gestión de inventario con método FIFO, control de fechas de vencimiento, alertas automáticas y creación de ofertas para productos perecederos.",
-    "featureList": [
-      "Control de inventario por lotes con fechas de vencimiento",
-      "Método FIFO (First In, First Out) automático",
-      "Alertas de vencimiento configurables",
-      "Creación automática de ofertas en Shopify",
-      "Dashboard con métricas en tiempo real",
-      "Reportes de rotación de inventario",
-      "Transferencias de stock por lote",
-      "Reporte competitivo comparativo"
-    ],
-    "screenshot": "https://freshstockfifo.softify.cl/",
-    "softwareVersion": "1.3.0",
-    "datePublished": "2024-01-01",
-    "dateModified": "2026-04-01",
-    "inLanguage": "es",
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock"
-    },
-    "provider": {
-      "@type": "Organization",
-      "name": "Softify",
-      "url": "https://softify.cl"
-    },
-    "audience": {
-      "@type": "Audience",
-      "audienceType": "Dueños de tiendas Shopify con productos perecederos: alimentos, cosméticos, medicamentos"
-    }
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "FreshStock FIFO",
+        "alternateName": "FreshStock",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Inventory Management",
+        "operatingSystem": "Web",
+        "url": "https://freshstockfifo.softify.cl/",
+        "downloadUrl": "https://apps.shopify.com/freshstock-fifo",
+        "description": "App de Shopify para controlar lotes y fechas de vencimiento con FEFO/FIFO, transferencias y conteos de inventario por lote entre sucursales, alertas de vencimiento y ofertas automáticas para productos perecederos.",
+        "featureList": [
+          "Inventario por lotes con fecha de vencimiento y costo",
+          "Descuento automático de stock FEFO/FIFO en cada venta",
+          "Transferencias por lote entre sucursales y bodegas",
+          "Conteos de inventario por lote con escaneo desde el celular",
+          "Alertas de vencimiento en cinco niveles, dentro de la app",
+          "Ofertas automáticas por vencimiento en Shopify",
+          "Trazabilidad y bitácora por lote",
+          "Importación y exportación CSV",
+          "Discrepancias de stock por bodega frente a Shopify"
+        ],
+        "screenshot": "https://freshstockfifo.softify.cl/docs/img/reajuste-stock-inventario.png",
+        "softwareVersion": "1.4.1",
+        "inLanguage": "es",
+        "provider": {
+          "@type": "Organization",
+          "name": "Softify",
+          "url": "https://softify.cl"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Qué diferencia hay entre FIFO y FEFO?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FIFO descuenta primero el lote que entró antes; FEFO, el que vence antes. FreshStock registra el stock por lote con su fecha de vencimiento y descuenta las ventas según tu configuración. Al sugerir lotes para una transferencia entre sucursales, prioriza siempre el vencimiento más próximo."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Puedo transferir lotes entre sucursales o bodegas?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí. Creas la transferencia desde FreshStock, que te sugiere qué lotes usar (primero el que vence antes) y la crea en Shopify. La recepción, total o parcial, genera lotes en la bodega de destino con el mismo número, vencimiento y costo del lote de origen. Hoy cada transferencia mueve una sola variante."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funciona el conteo de inventario por lote?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Abres una sesión de conteo para una bodega, cuentas con la cámara del celular, un lector de códigos o a mano, y FreshStock compara lo esperado con lo contado por lote y vencimiento. Puedes asignar un responsable, filtrar por proveedor o categoría, revisar las diferencias antes de aplicar y exportar el resultado a CSV."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo funcionan las ofertas por vencimiento?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Eliges un lote próximo a vencer, el porcentaje de descuento y las fechas de inicio y fin. FreshStock aplica el descuento en Shopify y restaura el precio cuando termina la oferta."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Me avisa por email cuando algo está por vencer?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hoy las alertas se ven dentro de la app (dashboard y listado de vencimientos), en cinco niveles de urgencia con umbrales configurables. Las alertas por email están en evaluación; puedes seguirlas en el roadmap."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué datos de mi tienda usa la app?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FreshStock usa productos, inventario, ubicaciones y pedidos de tu tienda para llevar el stock por lote. Los detalles están en la política de privacidad."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-<style>#main-nav{display:none;}#menu-btn{display:flex;}@media(min-width:768px){#main-nav{display:flex!important;flex-direction:row!important;position:static!important;background:none!important;padding:0!important;box-shadow:none!important;gap:24px!important;}#menu-btn{display:none!important;}}</style>
-  <!-- SEO/social (technical baseline) -->
-  <meta property="og:image" content="https://freshstockfifo.softify.cl/og-image.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="FreshStock FIFO — Control de Inventario FIFO y Vencimientos para Shopify">
-  <meta name="twitter:image" content="https://freshstockfifo.softify.cl/og-image.png">
-  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#7c3aed">
+  <style>
+    #main-nav{display:none}
+    #main-nav.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#14532d;padding:16px 24px;gap:16px;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+    #menu-btn{display:flex}
+    @media(min-width:768px){#main-nav,#main-nav.open{display:flex;flex-direction:row;position:static;background:none;padding:0;box-shadow:none;gap:24px}#menu-btn{display:none}}
+    .skip-link{position:absolute;left:-9999px;top:0;background:#fff;color:#14532d;padding:8px 16px;z-index:200;font-weight:600}
+    .skip-link:focus{left:8px;top:8px}
+    :focus-visible{outline:3px solid #facc15;outline-offset:2px}
+  </style>
 </head>
 <body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col overflow-x-hidden">
-  <header class="bg-gradient-to-r from-green-700 to-green-500 text-white shadow-lg" style="position:relative;">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+  <header class="bg-gradient-to-r from-green-800 to-green-700 text-white shadow-lg" style="position:relative;">
     <div class="container mx-auto px-4 py-6 flex justify-between items-center">
       <a href="index.html" class="text-2xl sm:text-3xl font-bold flex items-center gap-2">
-        <i class="fas fa-boxes-stacked"></i>
+        <i class="fas fa-boxes-stacked" aria-hidden="true"></i>
         <span>FreshStock FIFO</span>
       </a>
-      <nav id="main-nav" class="flex gap-6 items-center text-sm font-medium">
-        <a href="index.html" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
+      <nav id="main-nav" aria-label="Principal" class="gap-6 items-center text-sm font-medium">
+        <a href="index.html" aria-current="page" class="text-white border-b-2 border-white pb-0.5">Inicio</a>
         <a href="docs/index.html" class="hover:text-green-200 transition-colors">Documentación</a>
         <a href="changelog.html" class="hover:text-green-200 transition-colors">Changelog</a>
         <a href="roadmap.html" class="hover:text-green-200 transition-colors">Roadmap</a>
-        <a href="https://apps.shopify.com/freshstock-fifo" class="px-4 py-2 bg-white text-green-600 rounded-md hover:bg-gray-100 transition-all font-medium">Instalar app</a>
+        <a href="https://apps.shopify.com/freshstock-fifo" class="px-4 py-2 bg-white text-green-800 rounded-md hover:bg-gray-100 transition-all font-medium">Instalar app</a>
       </nav>
-        <!-- Hamburger button -->
-        <button id="menu-btn" style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:36px;height:36px;gap:6px;background:none;border:none;cursor:pointer;padding:0;" aria-label="Menu">
-          <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
-          <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
-          <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all 0.3s;"></span>
-        </button>
+      <button id="menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav" style="flex-direction:column;justify-content:center;align-items:center;width:44px;height:44px;gap:6px;background:none;border:none;cursor:pointer;padding:0;">
+        <span id="bar1" style="display:block;width:24px;height:2px;background:white;transition:all .3s;"></span>
+        <span id="bar2" style="display:block;width:24px;height:2px;background:white;transition:all .3s;"></span>
+        <span id="bar3" style="display:block;width:24px;height:2px;background:white;transition:all .3s;"></span>
+      </button>
     </div>
   </header>
 
-  <main class="container mx-auto px-4 py-10 flex-grow">
-    <section class="text-center mb-12 max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 bg-green-100 text-green-700 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-        <i class="fab fa-shopify"></i> Disponible en Shopify App Store
-      </div>
-      <h1 class="text-3xl font-bold text-green-600 mb-4">Gestión inteligente de inventario con método FIFO</h1>
-      <p class="text-gray-600 text-lg leading-relaxed">
-        FreshStock FIFO te ayuda a gestionar el inventario de productos perecederos en tu tienda Shopify.
-        Controla fechas de vencimiento, recibe alertas automáticas y crea ofertas para productos próximos a expirar,
-        reduciendo pérdidas y maximizando ventas.
+  <main id="contenido" class="container mx-auto px-4 py-10 flex-grow">
+    <section class="text-center mb-14 max-w-3xl mx-auto">
+      <p class="inline-flex items-center gap-2 bg-green-100 text-green-800 text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
+        <i class="fab fa-shopify" aria-hidden="true"></i> Para tiendas Shopify con productos perecederos
+      </p>
+      <h1 class="text-3xl sm:text-4xl font-bold text-green-800 mb-4">Controla lotes y vencimientos en Shopify, con FEFO automático</h1>
+      <p class="text-gray-700 text-lg leading-relaxed">
+        FreshStock FIFO lleva tu inventario por lote y vende primero lo que vence antes. Transfiere lotes entre sucursales,
+        cuenta el stock físico por lote y crea ofertas automáticas para lo que está por vencer, todo conectado a tu tienda Shopify.
       </p>
       <div class="mt-8 flex justify-center gap-4 flex-wrap">
-        <a href="https://apps.shopify.com/freshstock-fifo" class="px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-md">
-          <i class="fab fa-shopify mr-2"></i>Instalar gratis
+        <a href="https://apps.shopify.com/freshstock-fifo" class="px-6 py-3 bg-green-700 text-white font-semibold rounded-lg hover:bg-green-800 transition-colors shadow-md">
+          <i class="fab fa-shopify mr-2" aria-hidden="true"></i>Instalar app
         </a>
-        <a href="docs/index.html" class="px-6 py-3 border border-green-600 text-green-700 font-semibold rounded-lg hover:bg-green-50 transition-colors">
-          <i class="fas fa-book mr-2"></i>Ver documentación
+        <a href="docs/index.html" class="px-6 py-3 border border-green-700 text-green-800 font-semibold rounded-lg hover:bg-green-50 transition-colors">
+          <i class="fas fa-book mr-2" aria-hidden="true"></i>Ver documentación
         </a>
       </div>
     </section>
 
-    <section class="mb-12">
+    <section aria-label="Guía nueva: conteo físico por lote" class="mb-14">
       <a href="docs/conteo-fisico-por-lote.html" class="block max-w-3xl mx-auto bg-white rounded-xl border border-green-200 shadow-sm p-6 hover:shadow-md hover:border-green-300 transition-all">
         <div class="flex items-start gap-4">
-          <div class="flex-shrink-0 w-11 h-11 rounded-lg bg-green-100 text-green-600 flex items-center justify-center text-lg">
-            <i class="fas fa-clipboard-check"></i>
+          <div class="flex-shrink-0 w-11 h-11 rounded-lg bg-green-100 text-green-700 flex items-center justify-center text-lg">
+            <i class="fas fa-clipboard-check" aria-hidden="true"></i>
           </div>
           <div class="min-w-0">
-            <p class="text-xs uppercase tracking-wider text-green-600 font-semibold mb-1">Guía nueva · Conteos de inventario</p>
+            <p class="text-xs uppercase tracking-wider text-green-700 font-semibold mb-1">Guía nueva · Conteos de inventario</p>
             <p class="text-lg font-bold text-gray-800 mb-1">Conteo físico por lote: ingresa lo que contaste y deja que la app calcule</p>
             <p class="text-sm text-gray-600">Ocho pasos para reemplazar el stock de cada lote con la cantidad real, calcular la varianza y sincronizar Shopify sin planillas aparte.</p>
           </div>
-          <i class="fas fa-arrow-right text-green-500 mt-2 hidden sm:block"></i>
+          <i class="fas fa-arrow-right text-green-700 mt-2 hidden sm:block" aria-hidden="true"></i>
         </div>
       </a>
     </section>
 
-    <section>
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Conteo físico por lote -->
-        <div id="card-conteo" class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-clipboard-check"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Conteo físico por lote</h3>
-          <p class="text-gray-600 leading-relaxed mb-4">Ingresa lo que contaste en cada lote y reemplaza el stock real: la app calcula la varianza y sincroniza Shopify. Un conteo abierto por bodega, con revisión antes de aplicar.</p>
-          <a href="docs/conteo-fisico-por-lote.html" class="inline-flex items-center gap-2 text-green-600 text-sm font-semibold">Ver guía paso a paso <i class="fas fa-arrow-right text-xs"></i></a>
-        </div>
-        <!-- Dashboard -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-chart-pie"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Dashboard de Métricas</h3>
-          <p class="text-gray-600 leading-relaxed">Panel de control con métricas clave: inventario próximo a vencer, costos en riesgo, productos expirados y resumen de ofertas activas en tiempo real.</p>
-        </div>
-        <!-- Inventario FIFO -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-layer-group"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Control de Inventario FIFO</h3>
-          <p class="text-gray-600 leading-relaxed">Gestiona tu inventario por lotes con fechas de ingreso y vencimiento. El sistema prioriza automáticamente los productos más antiguos para su venta (First In, First Out).</p>
-        </div>
-        <!-- Alertas de Vencimiento -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-bell"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Alertas de Vencimiento</h3>
-          <p class="text-gray-600 leading-relaxed">Recibe notificaciones automáticas cuando tus productos estén próximos a vencer. Configura los días de anticipación para tomar acciones preventivas.</p>
-        </div>
-        <!-- Ofertas Automáticas -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-tags"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Ofertas Automáticas</h3>
-          <p class="text-gray-600 leading-relaxed">Crea descuentos automáticos en Shopify para productos próximos a vencer. Programa ofertas con fecha de inicio y fin, y recupera el valor de tu inventario.</p>
-        </div>
-        <!-- Reportes -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fas fa-chart-line"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Reportes y Análisis</h3>
-          <p class="text-gray-600 leading-relaxed">Visualiza estadísticas detalladas de rotación de inventario, productos vencidos, costos recuperados con ofertas y tendencias de tu stock.</p>
-        </div>
-        <!-- Integración Shopify -->
-        <div class="bg-white rounded-xl shadow-lg p-8 hover:shadow-xl transition-shadow transform hover:-translate-y-1 transition-transform duration-300">
-          <div class="text-green-500 text-4xl mb-4">
-            <i class="fab fa-shopify"></i>
-          </div>
-          <h3 class="text-2xl font-bold text-gray-800 mb-3">Integración Shopify</h3>
-          <p class="text-gray-600 leading-relaxed">Sincronización completa con tu tienda Shopify. Importa productos, crea descuentos automáticos y mantén tu inventario actualizado en tiempo real.</p>
-        </div>
+    <section aria-labelledby="diferencial" class="mb-14">
+      <h2 id="diferencial" class="text-2xl font-bold text-gray-800 text-center mb-2">Lo que hace distinto a FreshStock</h2>
+      <p class="text-gray-700 text-center max-w-2xl mx-auto mb-8">Trazabilidad por lote también cuando el stock se mueve entre sucursales y cuando lo cuentas.</p>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <article class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-green-700">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-right-left"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Transferencias por lote entre sucursales</h3>
+          <p class="text-gray-700 leading-relaxed">Mueve stock entre bodegas sin perder el lote. FreshStock sugiere qué lotes usar (primero el que vence antes), crea la transferencia en Shopify y, al recibirla total o parcialmente, genera lotes en destino con el mismo número, vencimiento y costo.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-green-700">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-clipboard-check"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Conteos de inventario por lote</h3>
+          <p class="text-gray-700 leading-relaxed mb-4">Cuenta por bodega con la cámara del celular, un lector de códigos o a mano. Compara lo esperado con lo contado por lote y vencimiento, asigna un responsable, filtra por proveedor o categoría y ajusta el inventario en Shopify al terminar.</p>
+          <a href="docs/conteo-fisico-por-lote.html" class="inline-flex items-center gap-2 text-green-700 text-sm font-semibold hover:underline">Ver guía paso a paso <i class="fas fa-arrow-right text-xs" aria-hidden="true"></i></a>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 border-t-4 border-green-700">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-tags"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Ofertas automáticas por vencimiento</h3>
+          <p class="text-gray-700 leading-relaxed">Crea descuentos en Shopify para los lotes próximos a vencer, con fecha de inicio y fin, y recupera parte del valor del inventario antes de que se pierda.</p>
+        </article>
       </div>
     </section>
 
-    <section class="mt-16 bg-green-50 p-8 rounded-lg">
-      <div class="max-w-3xl mx-auto text-center">
-        <h2 class="text-2xl font-bold text-green-600 mb-4">Reduce pérdidas, maximiza ventas</h2>
-        <p class="text-gray-700 mb-6">
-          El método FIFO (First In, First Out) es esencial para negocios que manejan productos perecederos como alimentos,
-          cosméticos o medicamentos. FreshStock FIFO te ayuda a vender primero los productos más antiguos, crear ofertas
-          atractivas para inventario próximo a vencer y tomar decisiones informadas con métricas en tiempo real.
-        </p>
-        <a href="https://apps.shopify.com/freshstock-fifo" class="inline-block mt-2 mb-4 px-6 py-3 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition-colors shadow-md">
-          <i class="fab fa-shopify mr-2"></i>Instalar FreshStock FIFO gratis
-        </a>
-        <br>
-        <a href="politicas-privacidad.html" class="inline-flex items-center text-green-600 hover:text-green-800 text-sm mt-2">
-          Conoce más sobre nuestra política de privacidad
-          <i class="fas fa-arrow-right ml-2"></i>
-        </a>
+    <section aria-labelledby="funciones" class="mb-14">
+      <h2 id="funciones" class="text-2xl font-bold text-gray-800 text-center mb-8">Todo lo que necesitas para controlar vencimientos</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-layer-group"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Lotes y FEFO/FIFO automático</h3>
+          <p class="text-gray-700 leading-relaxed">Cada lote guarda su fecha de vencimiento y costo. Las ventas descuentan del lote que corresponde según tu configuración (FEFO: vence antes, FIFO: entró antes) y las devoluciones y cancelaciones quedan registradas.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-bell"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Alertas de vencimiento</h3>
+          <p class="text-gray-700 leading-relaxed">Cinco niveles de urgencia (normal, advertencia, urgente, crítico y vencido) con umbrales configurables, visibles en el dashboard y el listado de vencimientos de la app.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-warehouse"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Multi-bodega y discrepancias</h3>
+          <p class="text-gray-700 leading-relaxed">Stock por bodega según tus ubicaciones de Shopify y comparación contra Shopify con las diferencias por sucursal.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-timeline"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Trazabilidad por lote</h3>
+          <p class="text-gray-700 leading-relaxed">Bitácora cronológica de cada lote: ventas, reservas, ediciones, transferencias y ajustes de stock con motivo.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-chart-pie"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Dashboard y reportes</h3>
+          <p class="text-gray-700 leading-relaxed">Inventario próximo a vencer, costo en riesgo, productos vencidos y estado de tus ofertas, con reportes exportables.</p>
+        </article>
+        <article class="bg-white rounded-xl shadow-lg p-8 ">
+          <div class="text-green-700 text-4xl mb-4" aria-hidden="true"><i class="fas fa-file-csv"></i></div>
+          <h3 class="text-xl font-bold text-gray-800 mb-3">Importación y exportación CSV</h3>
+          <p class="text-gray-700 leading-relaxed">Carga lotes en masa y exporta inventario, discrepancias y conteos para tu contabilidad o auditoría.</p>
+        </article>
       </div>
+    </section>
+
+    <section aria-labelledby="como" class="mb-14 bg-green-50 p-8 rounded-lg">
+      <h2 id="como" class="text-2xl font-bold text-green-800 text-center mb-8">Cómo empezar</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <li class="text-center"><span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-700 text-white font-bold mb-3" aria-hidden="true">1</span><h3 class="font-bold text-gray-800 mb-1">Instala la app y configura tus bodegas</h3><p class="text-gray-700">FreshStock trabaja sobre las ubicaciones de tu tienda Shopify.</p></li>
+        <li class="text-center"><span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-700 text-white font-bold mb-3" aria-hidden="true">2</span><h3 class="font-bold text-gray-800 mb-1">Carga tus lotes con su vencimiento</h3><p class="text-gray-700">Uno a uno o importando un CSV, con costo y bodega.</p></li>
+        <li class="text-center"><span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-green-700 text-white font-bold mb-3" aria-hidden="true">3</span><h3 class="font-bold text-gray-800 mb-1">Vende, transfiere y cuenta</h3><p class="text-gray-700">FreshStock descuenta de los lotes que vencen primero, sigue cada traspaso entre sucursales y te muestra las diferencias del conteo.</p></li>
+      </ol>
+      <p class="text-center text-gray-700 mt-8">Ideal para alimentos, cosméticos, medicamentos y cualquier producto con fecha de vencimiento.</p>
+    </section>
+
+    <section aria-labelledby="faq" class="mb-14 max-w-3xl mx-auto">
+      <h2 id="faq" class="text-2xl font-bold text-gray-800 text-center mb-6">Preguntas frecuentes</h2>
+      <div class="space-y-3">
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Qué diferencia hay entre FIFO y FEFO?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">FIFO descuenta primero el lote que entró antes; FEFO, el que vence antes. FreshStock registra el stock por lote con su fecha de vencimiento y descuenta las ventas según tu configuración. Al sugerir lotes para una transferencia entre sucursales, prioriza siempre el vencimiento más próximo.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Puedo transferir lotes entre sucursales o bodegas?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">Sí. Creas la transferencia desde FreshStock, que te sugiere qué lotes usar (primero el que vence antes) y la crea en Shopify. La recepción, total o parcial, genera lotes en la bodega de destino con el mismo número, vencimiento y costo del lote de origen. Hoy cada transferencia mueve una sola variante.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Cómo funciona el conteo de inventario por lote?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">Abres una sesión de conteo para una bodega, cuentas con la cámara del celular, un lector de códigos o a mano, y FreshStock compara lo esperado con lo contado por lote y vencimiento. Puedes asignar un responsable, filtrar por proveedor o categoría, revisar las diferencias antes de aplicar y exportar el resultado a CSV.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Cómo funcionan las ofertas por vencimiento?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">Eliges un lote próximo a vencer, el porcentaje de descuento y las fechas de inicio y fin. FreshStock aplica el descuento en Shopify y restaura el precio cuando termina la oferta.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Me avisa por email cuando algo está por vencer?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">Hoy las alertas se ven dentro de la app (dashboard y listado de vencimientos), en cinco niveles de urgencia con umbrales configurables. Las alertas por email están en evaluación; puedes seguirlas en el roadmap. <a href="roadmap.html" class="text-green-800 underline">Ver roadmap</a>.</p>
+        </details>
+        <details class="bg-white rounded-lg shadow p-5">
+          <summary class="font-semibold text-gray-800 cursor-pointer">¿Qué datos de mi tienda usa la app?</summary>
+          <p class="text-gray-700 mt-3 leading-relaxed">FreshStock usa productos, inventario, ubicaciones y pedidos de tu tienda para llevar el stock por lote. Los detalles están en la política de privacidad. <a href="politicas-privacidad.html" class="text-green-800 underline">Ver política de privacidad</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="text-center max-w-3xl mx-auto">
+      <h2 class="text-2xl font-bold text-green-800 mb-4">Menos vencimientos perdidos, más control del inventario</h2>
+      <p class="text-gray-700 mb-6">Instala FreshStock FIFO en tu tienda Shopify y empezá a ver qué lotes vencen primero.</p>
+      <a href="https://apps.shopify.com/freshstock-fifo" class="inline-block px-6 py-3 bg-green-700 text-white font-semibold rounded-lg hover:bg-green-800 transition-colors shadow-md">
+        <i class="fab fa-shopify mr-2" aria-hidden="true"></i>Instalar FreshStock FIFO
+      </a>
     </section>
   </main>
 
@@ -228,70 +310,40 @@
     <div class="container mx-auto px-4">
       <div class="flex flex-col md:flex-row justify-between items-center">
         <div class="mb-4 md:mb-0">
-          <h3 class="text-xl font-bold mb-2">FreshStock FIFO</h3>
-          <p class="text-sm text-gray-400">Gestión inteligente de inventario para Shopify</p>
+          <p class="text-xl font-bold mb-2 text-white">FreshStock FIFO</p>
+          <p class="text-sm text-gray-300">Control de lotes y vencimientos para Shopify</p>
         </div>
-        <div class="flex flex-col md:flex-row gap-4 md:gap-8">
+        <nav aria-label="Pie de página" class="flex flex-col md:flex-row gap-4 md:gap-8">
           <a href="index.html" class="text-gray-300 hover:text-white transition-colors">Inicio</a>
           <a href="docs/index.html" class="text-gray-300 hover:text-white transition-colors">Documentación</a>
           <a href="changelog.html" class="text-gray-300 hover:text-white transition-colors">Changelog</a>
           <a href="roadmap.html" class="text-gray-300 hover:text-white transition-colors">Roadmap</a>
           <a href="politicas-privacidad.html" class="text-gray-300 hover:text-white transition-colors">Privacidad</a>
           <a href="https://softify.cl" class="text-gray-300 hover:text-white transition-colors">Softify</a>
-        </div>
+        </nav>
       </div>
-      <div class="mt-6 text-center text-sm text-gray-400">
-        <p>&copy; 2025 Softify. Todos los derechos reservados.</p>
+      <div class="mt-6 text-center text-sm text-gray-300">
+        <p>&copy; 2026 Softify. Todos los derechos reservados.</p>
       </div>
     </div>
   </footer>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-      var btn = document.getElementById('menu-btn');
-      var nav = document.getElementById('main-nav');
-      var bar1 = document.getElementById('bar1');
-      var bar2 = document.getElementById('bar2');
-      var bar3 = document.getElementById('bar3');
+  <script>
+    (function () {
+      var btn = document.getElementById('menu-btn'), nav = document.getElementById('main-nav');
+      var b1 = document.getElementById('bar1'), b2 = document.getElementById('bar2'), b3 = document.getElementById('bar3');
       if (!btn || !nav) return;
-      btn.addEventListener('click', function() {
-        var isOpen = nav.classList.contains('mobile-open');
-        if (isOpen) {
-          nav.classList.remove('mobile-open');
-          nav.style.display = 'none';
-          bar1.style.transform = '';
-          bar2.style.opacity = '1';
-          bar3.style.transform = '';
-        } else {
-          nav.classList.add('mobile-open');
-          nav.style.display = 'flex';
-          nav.style.flexDirection = 'column';
-          nav.style.position = 'absolute';
-          nav.style.top = '100%';
-          nav.style.left = '0';
-          nav.style.right = '0';
-          nav.style.backgroundColor = '#15803d';
-          nav.style.padding = '16px 24px';
-          nav.style.zIndex = '100';
-          nav.style.gap = '16px';
-          nav.style.boxShadow = '0 4px 12px rgba(0,0,0,0.3)';
-          bar1.style.transform = 'translateY(8px) rotate(45deg)';
-          bar2.style.opacity = '0';
-          bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
-        }
-      });
-      // Cerrar menú al hacer click en un link
-      nav.querySelectorAll('a').forEach(function(link) {
-        link.addEventListener('click', function() {
-          if (nav.classList.contains('mobile-open')) {
-            nav.classList.remove('mobile-open');
-            nav.style.display = 'none';
-            bar1.style.transform = '';
-            bar2.style.opacity = '1';
-            bar3.style.transform = '';
-          }
-        });
-      });
-    });
+      function set(open) {
+        nav.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        btn.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        b1.style.transform = open ? 'translateY(8px) rotate(45deg)' : '';
+        b2.style.opacity = open ? '0' : '1';
+        b3.style.transform = open ? 'translateY(-8px) rotate(-45deg)' : '';
+      }
+      btn.addEventListener('click', function () { set(!nav.classList.contains('open')); });
+      nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { set(false); }); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
   </script>
 </body>
 </html>
