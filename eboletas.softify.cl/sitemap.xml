@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://eboletas.softify.cl/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eboletas.softify.cl/centralizar-firma-sii.html</loc>
@@ -15,6 +15,10 @@
   <url>
     <loc>https://eboletas.softify.cl/documentacion.html</loc>
     <lastmod>2026-12-13</lastmod>
+  </url>
+  <url>
+    <loc>https://eboletas.softify.cl/e-boleta-vs-wasabil.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
   <url>
     <loc>https://eboletas.softify.cl/politicas-privacidad.html</loc>
